@@ -1,0 +1,585 @@
+/* ============================================================================
+   《李大霄投资战略（第三版）》· 玄墨鎏金奢华视觉系统 (css/luxury-theme.css)
+   美学主题：Obsidian & Imperial Gold Private Wealth Terminal（东方私行·黑曜鎏金）
+   设计原则：
+   1. 非破坏性视觉增强层，100% 保留原有 DOM 结构与交互逻辑；
+   2. 默认开启「玄墨鎏金」殿堂级暗黑私行视觉，支持一键切换「宣纸典藏」雅白主题；
+   3. 深度适配自定义 SVG 图表、数据表格、AI 八段式研报与 11 类数据中枢卡片。
+   ============================================================================ */
+
+/* ---------- 顶部鎏金滚动激光条 ---------- */
+#luxScrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  z-index: 9999;
+  background: linear-gradient(90deg, #e0464e 0%, #f5d78e 50%, #e0464e 100%);
+  box-shadow: 0 0 12px rgba(245, 215, 142, 0.75);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* ---------- 氛围极光与粒子星尘画布 ---------- */
+#luxAmbientBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.theme-obsidian #luxAmbientBg {
+  opacity: 1;
+}
+
+.lux-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.28;
+  will-change: transform;
+}
+
+.lux-orb-gold {
+  width: 560px;
+  height: 560px;
+  top: -180px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(229, 193, 120, 0.55) 0%, rgba(169, 124, 36, 0) 70%);
+  animation: luxFloatA 18s ease-in-out infinite alternate;
+}
+
+.lux-orb-crimson {
+  width: 520px;
+  height: 520px;
+  bottom: -160px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(224, 70, 78, 0.42) 0%, rgba(184, 41, 47, 0) 70%);
+  animation: luxFloatB 22s ease-in-out infinite alternate;
+}
+
+.lux-orb-jade {
+  width: 420px;
+  height: 420px;
+  top: 42%;
+  left: 48%;
+  background: radial-gradient(circle, rgba(45, 185, 138, 0.22) 0%, rgba(30, 107, 82, 0) 70%);
+  animation: luxFloatA 26s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes luxFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-45px, 35px, 0) scale(1.08); }
+}
+
+@keyframes luxFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(50px, -40px, 0) scale(1.1); }
+}
+
+#luxStarCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+body.theme-obsidian #luxStarCanvas {
+  opacity: 0.72;
+}
+
+/* 确保内容层浮于氛围层之上 */
+body.theme-obsidian > header,
+body.theme-obsidian > main,
+body.theme-obsidian > section,
+body.theme-obsidian > footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================================
+   主题核心：玄墨鎏金 (body.theme-obsidian)
+   ============================================================================ */
+body.theme-obsidian {
+  --bg-paper: #080b12;
+  --bg-alt: #0d121d;
+  --bg-card: rgba(17, 22, 34, 0.78);
+  --bg-muted: rgba(255, 255, 255, 0.045);
+  --border-hair: rgba(229, 193, 120, 0.16);
+  --border-strong: rgba(229, 193, 120, 0.34);
+
+  --ink-primary: #f5f1e8;
+  --ink-secondary: #bcc4d3;
+  --ink-muted: #8490a6;
+
+  --accent-red: #f0525a;
+  --accent-red-soft: rgba(240, 82, 90, 0.16);
+  --accent-green: #2dd4a0;
+  --accent-green-soft: rgba(45, 212, 160, 0.14);
+  --accent-gold: #e8c678;
+  --accent-gold-soft: rgba(232, 198, 120, 0.14);
+
+  --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.64), 0 0 0 1px rgba(232, 198, 120, 0.38), 0 0 28px rgba(232, 198, 120, 0.12);
+
+  background-color: #070a11;
+  color: var(--ink-primary);
+  background-image:
+    linear-gradient(rgba(232, 198, 120, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 198, 120, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* 顶部磨砂玄墨玻璃导航栏 */
+body.theme-obsidian .site-header {
+  background: rgba(8, 11, 18, 0.78);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid rgba(232, 198, 120, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* 立体朱砂鎏金印章 */
+body.theme-obsidian .brand-seal {
+  background: linear-gradient(145deg, #e84850 0%, #9b1c24 100%);
+  border: 1px solid rgba(245, 215, 142, 0.65);
+  box-shadow: 0 0 18px rgba(232, 72, 80, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  color: #fffaf0;
+}
+
+body.theme-obsidian .brand-title {
+  background: linear-gradient(120deg, #fffaf0 0%, #f0d38b 65%, #e6be64 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body.theme-obsidian .main-nav a {
+  color: #c5cedd;
+  border: 1px solid transparent;
+}
+
+body.theme-obsidian .main-nav a:hover,
+body.theme-obsidian .main-nav a.active {
+  color: #fce2a6;
+  background: rgba(232, 198, 120, 0.14);
+  border-color: rgba(232, 198, 120, 0.38);
+  box-shadow: 0 0 16px rgba(232, 198, 120, 0.14);
+}
+
+/* 覆盖原内联白底导航胶囊 */
+body.theme-obsidian .main-nav a[style*="var(--bg-card)"],
+body.theme-obsidian .main-nav a[style*="#fff8f6"],
+body.theme-obsidian .hub-nav-pill,
+body.theme-obsidian .nav-pill-link {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(232, 198, 120, 0.24) !important;
+  color: #e6dcc7 !important;
+}
+
+body.theme-obsidian .main-nav a[href="data-hub.html"]:not(.active) {
+  background: linear-gradient(135deg, rgba(232, 198, 120, 0.18), rgba(224, 70, 78, 0.16)) !important;
+  border-color: rgba(245, 215, 142, 0.55) !important;
+  color: #fde4a4 !important;
+}
+
+body.theme-obsidian .main-nav a[href="global.html"] {
+  background: linear-gradient(135deg, #e0464e, #b01e29) !important;
+  border: 1px solid rgba(255, 180, 180, 0.45) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(224, 70, 78, 0.42);
+}
+
+/* 主题切换奢华胶囊按钮 */
+.lux-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 1px solid rgba(232, 198, 120, 0.48);
+  background: linear-gradient(135deg, rgba(232, 198, 120, 0.18), rgba(232, 198, 120, 0.05));
+  color: #f5d78e;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.lux-theme-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(232, 198, 120, 0.35);
+}
+
+body:not(.theme-obsidian) .lux-theme-toggle {
+  background: linear-gradient(135deg, #171b24, #283044);
+  color: #f5d78e;
+  border-color: #c8a252;
+}
+
+/* ---------- Hero 震撼首屏 ---------- */
+body.theme-obsidian .hero,
+body.theme-obsidian .hub-hero {
+  background: radial-gradient(ellipse 80% 60% at 22% 10%, rgba(232, 198, 120, 0.11), transparent 70%),
+              radial-gradient(ellipse 70% 50% at 85% 20%, rgba(224, 70, 78, 0.09), transparent 70%),
+              rgba(9, 13, 22, 0.55);
+  border-bottom: 1px solid rgba(232, 198, 120, 0.18);
+}
+
+body.theme-obsidian .hero-title,
+body.theme-obsidian .hub-title {
+  background: linear-gradient(125deg, #ffffff 0%, #f5e6c4 45%, #e5be69 78%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: luxGoldShimmer 9s linear infinite;
+  text-shadow: 0 10px 40px rgba(232, 198, 120, 0.12);
+}
+
+body.theme-obsidian .hero-title .accent-red {
+  background: linear-gradient(120deg, #ff7078 0%, #e03e47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body.theme-obsidian .hero-title .accent-green {
+  background: linear-gradient(120deg, #5ef0c1 0%, #24b887 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes luxGoldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+body.theme-obsidian .edition-badge,
+body.theme-obsidian .section-num {
+  color: #f2cf7e;
+  letter-spacing: 0.08em;
+}
+
+body.theme-obsidian .edition-badge {
+  background: linear-gradient(90deg, rgba(232, 198, 120, 0.18), rgba(224, 70, 78, 0.12));
+  border: 1px solid rgba(232, 198, 120, 0.42);
+  box-shadow: 0 0 20px rgba(232, 198, 120, 0.12);
+}
+
+/* 九字箴言鎏金铭牌 */
+body.theme-obsidian .motto-strip {
+  background: linear-gradient(145deg, rgba(24, 30, 46, 0.88), rgba(12, 16, 26, 0.94));
+  border: 1px solid rgba(232, 198, 120, 0.34);
+  border-left: 4px solid #f0525a;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(245, 215, 142, 0.25);
+}
+
+body.theme-obsidian .motto-word {
+  background: linear-gradient(180deg, #fffdf6 0%, #e9c472 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body.theme-obsidian .motto-sep {
+  color: rgba(232, 198, 120, 0.55);
+}
+
+/* ---------- 奢华液态玻璃卡片 + 鼠标追踪光斑 ---------- */
+body.theme-obsidian .card,
+body.theme-obsidian .pillars-panel,
+body.theme-obsidian .hub-kpi,
+body.theme-obsidian .data-feed-card,
+body.theme-obsidian .report-section-box,
+body.theme-obsidian .milestone-card,
+body.theme-obsidian .baro-card,
+body.theme-obsidian .chapter-card,
+body.theme-obsidian .news-card,
+body.theme-obsidian .index-card,
+body.theme-obsidian .source-pill,
+body.theme-obsidian .bridge-guide-box {
+  position: relative;
+  background: linear-gradient(160deg, rgba(22, 28, 43, 0.82) 0%, rgba(12, 16, 26, 0.92) 100%) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(232, 198, 120, 0.18) !important;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+  overflow: hidden;
+}
+
+/* 鼠标光斑追踪层 */
+body.theme-obsidian .lux-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 215, 142, 0.12),
+    rgba(224, 70, 78, 0.04) 40%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+body.theme-obsidian .lux-spotlight:hover::before {
+  opacity: 1;
+}
+
+body.theme-obsidian .card:hover,
+body.theme-obsidian .hub-kpi:hover,
+body.theme-obsidian .data-feed-card:hover {
+  border-color: rgba(232, 198, 120, 0.42) !important;
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+body.theme-obsidian .section-alt {
+  background: rgba(11, 16, 27, 0.62);
+  border-top: 1px solid rgba(232, 198, 120, 0.1);
+  border-bottom: 1px solid rgba(232, 198, 120, 0.1);
+}
+
+body.theme-obsidian .ticker-bar-section {
+  background: rgba(10, 14, 24, 0.85) !important;
+  border-bottom: 1px solid rgba(232, 198, 120, 0.18) !important;
+}
+
+/* ---------- 奢华按钮与交互控件 ---------- */
+body.theme-obsidian .btn-primary {
+  background: linear-gradient(135deg, #e64850 0%, #b52028 55%, #8f161e 100%) !important;
+  border: 1px solid rgba(245, 215, 142, 0.5) !important;
+  color: #fffaf2 !important;
+  box-shadow: 0 10px 28px rgba(224, 70, 78, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+body.theme-obsidian .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(224, 70, 78, 0.52), 0 0 22px rgba(245, 215, 142, 0.25);
+}
+
+body.theme-obsidian .btn-outline,
+body.theme-obsidian .btn-sm,
+body.theme-obsidian .btn-mini,
+body.theme-obsidian .chip,
+body.theme-obsidian .chain-tab,
+body.theme-obsidian .pillar-tab {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(232, 198, 120, 0.26) !important;
+  color: #ebe2cf !important;
+}
+
+body.theme-obsidian .btn-outline:hover,
+body.theme-obsidian .btn-sm:hover,
+body.theme-obsidian .btn-mini:hover,
+body.theme-obsidian .chip:hover,
+body.theme-obsidian .chain-tab:hover,
+body.theme-obsidian .pillar-tab:hover {
+  background: rgba(232, 198, 120, 0.14) !important;
+  border-color: rgba(245, 215, 142, 0.6) !important;
+  color: #fff6dc !important;
+}
+
+body.theme-obsidian .chip.active,
+body.theme-obsidian .chain-tab.active,
+body.theme-obsidian .pillar-tab.active {
+  background: linear-gradient(135deg, #d83b44, #9e1b23) !important;
+  border-color: rgba(245, 215, 142, 0.65) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 20px rgba(216, 59, 68, 0.36);
+}
+
+/* 输入框、下拉框与表格 */
+body.theme-obsidian input,
+body.theme-obsidian select,
+body.theme-obsidian textarea {
+  background: rgba(8, 12, 20, 0.85) !important;
+  border: 1px solid rgba(232, 198, 120, 0.28) !important;
+  color: #f5f1e8 !important;
+}
+
+body.theme-obsidian input:focus,
+body.theme-obsidian select:focus,
+body.theme-obsidian textarea:focus {
+  outline: none;
+  border-color: #f0cf80 !important;
+  box-shadow: 0 0 0 3px rgba(232, 198, 120, 0.18);
+}
+
+body.theme-obsidian .hub-table th,
+body.theme-obsidian table th {
+  background: rgba(232, 198, 120, 0.09) !important;
+  color: #f2d48c !important;
+  border-bottom: 1px solid rgba(232, 198, 120, 0.28) !important;
+}
+
+body.theme-obsidian .hub-table td,
+body.theme-obsidian table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #dde3ee;
+}
+
+body.theme-obsidian .hub-table tbody tr:hover,
+body.theme-obsidian table tbody tr:hover {
+  background: rgba(232, 198, 120, 0.06) !important;
+}
+
+body.theme-obsidian code {
+  background: rgba(232, 198, 120, 0.12);
+  color: #f5d78e;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+body.theme-obsidian .hub-status-pill {
+  background: rgba(15, 21, 34, 0.9);
+  border-color: rgba(232, 198, 120, 0.35);
+  color: #f2e8d4;
+}
+
+body.theme-obsidian .hub-alert-box {
+  background: rgba(224, 70, 78, 0.14);
+  border-color: rgba(240, 82, 90, 0.45);
+  color: #ffdce0;
+}
+
+body.theme-obsidian .hub-alert-box.warn {
+  background: rgba(232, 198, 120, 0.12);
+  border-color: rgba(232, 198, 120, 0.42);
+  color: #fae4ad;
+}
+
+body.theme-obsidian .hub-alert-box.ok {
+  background: rgba(45, 212, 160, 0.11);
+  border-color: rgba(45, 212, 160, 0.4);
+  color: #bff7e4;
+}
+
+body.theme-obsidian .report-section-box.fact-zone {
+  border-left: 4px solid #2dd4a0 !important;
+  background: linear-gradient(155deg, rgba(16, 42, 38, 0.55), rgba(12, 18, 28, 0.92)) !important;
+}
+
+body.theme-obsidian .report-section-box.infer-zone {
+  border-left: 4px solid #e8c678 !important;
+  background: linear-gradient(155deg, rgba(44, 34, 18, 0.48), rgba(12, 18, 28, 0.92)) !important;
+}
+
+body.theme-obsidian .data-feed-card.grade-d {
+  background: rgba(30, 34, 44, 0.65) !important;
+  border-left-color: #6b7280 !important;
+}
+
+/* 可信度与数据状态徽章在暗黑背景下的高对比发光优化 */
+body.theme-obsidian .cred-official { background: rgba(240, 82, 90, 0.2); color: #ff8e94; border-color: rgba(240, 82, 90, 0.48); }
+body.theme-obsidian .cred-authorized { background: rgba(96, 165, 250, 0.18); color: #93c5fd; border-color: rgba(96, 165, 250, 0.45); }
+body.theme-obsidian .cred-third_party_public { background: rgba(232, 198, 120, 0.18); color: #f5d78e; border-color: rgba(232, 198, 120, 0.48); }
+body.theme-obsidian .cred-unverified { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.36); }
+body.theme-obsidian .dstat-realtime { background: rgba(45, 212, 160, 0.18); color: #6ef2c6; border-color: rgba(45, 212, 160, 0.45); }
+body.theme-obsidian .dstat-delayed { background: rgba(245, 185, 76, 0.18); color: #fcd37d; border-color: rgba(245, 185, 76, 0.45); }
+body.theme-obsidian .dstat-historical { background: rgba(96, 165, 250, 0.16); color: #93c5fd; border-color: rgba(96, 165, 250, 0.42); }
+body.theme-obsidian .dstat-unavailable { background: rgba(240, 82, 90, 0.2); color: #ff8e94; border-color: rgba(240, 82, 90, 0.45); }
+body.theme-obsidian .hlth-healthy { background: rgba(45, 212, 160, 0.18); color: #6ef2c6; }
+body.theme-obsidian .hlth-degraded { background: rgba(245, 185, 76, 0.2); color: #fcd37d; }
+body.theme-obsidian .hlth-failed { background: rgba(240, 82, 90, 0.22); color: #ff8e94; }
+body.theme-obsidian .hlth-paused { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+body.theme-obsidian .hlth-unknown { background: rgba(255, 255, 255, 0.08); color: #b9c3d4; }
+
+/* ---------- SVG 矢量图表鎏金发光适配（保证 100% 清晰锐利） ---------- */
+body.theme-obsidian svg path[stroke="#2d323b"],
+body.theme-obsidian svg path[stroke="#17191c"] {
+  stroke: #f0cf80 !important;
+  filter: drop-shadow(0 0 7px rgba(240, 207, 128, 0.5));
+}
+
+body.theme-obsidian svg line[stroke="#e5dfd3"],
+body.theme-obsidian svg line[stroke="#e2dacb"],
+body.theme-obsidian svg line[stroke="#cfc4b0"] {
+  stroke: rgba(232, 198, 120, 0.16) !important;
+}
+
+body.theme-obsidian svg text[fill="#17191c"],
+body.theme-obsidian svg text[fill="#2d323b"] {
+  fill: #f5f1e8 !important;
+}
+
+body.theme-obsidian svg text[fill="#7a808a"],
+body.theme-obsidian svg text[fill="#4e545e"] {
+  fill: #9aa5ba !important;
+}
+
+body.theme-obsidian svg text[fill="#a97c24"] {
+  fill: #f3d282 !important;
+}
+
+body.theme-obsidian svg circle[fill="#fffdf9"],
+body.theme-obsidian svg rect[fill="#fffdf9"],
+body.theme-obsidian svg rect[fill="#f7f4ee"] {
+  fill: #121826 !important;
+}
+
+/* 新闻桥接面板在玄墨模式下的无缝暗黑玻璃化 */
+body.theme-obsidian #ldxDataHubPanel {
+  background: linear-gradient(180deg, rgba(13, 18, 30, 0.94), rgba(9, 13, 22, 0.96)) !important;
+  border-bottom: 1px solid rgba(232, 198, 120, 0.18) !important;
+}
+
+body.theme-obsidian #ldxDataHubPanel [style*="background:#fff"],
+body.theme-obsidian #ldxDataHubPanel [style*="background:#f6f8fa"] {
+  background: rgba(18, 24, 38, 0.86) !important;
+  border-color: rgba(232, 198, 120, 0.22) !important;
+  color: #e8e2d5 !important;
+}
+
+body.theme-obsidian #ldxDataHubPanel [style*="color:#57606a"],
+body.theme-obsidian #ldxDataHubPanel [style*="color:#1f2328"],
+body.theme-obsidian #ldxDataHubPanel [style*="color:#333"] {
+  color: #c5cedd !important;
+}
+
+/* 页脚 */
+body.theme-obsidian .site-footer {
+  background: rgba(6, 9, 15, 0.95);
+  border-top: 1px solid rgba(232, 198, 120, 0.18);
+}
+
+/* ---------- 丝滑入场动效 ---------- */
+.lux-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-reveal.lux-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- 宣纸典藏雅白模式也同步增强质感 ---------- */
+body:not(.theme-obsidian) .card,
+body:not(.theme-obsidian) .pillars-panel,
+body:not(.theme-obsidian) .hub-kpi {
+  box-shadow: 0 10px 30px rgba(34, 28, 18, 0.06), 0 1px 2px rgba(34, 28, 18, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body:not(.theme-obsidian) .card:hover,
+body:not(.theme-obsidian) .hub-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(34, 28, 18, 0.1);
+}
