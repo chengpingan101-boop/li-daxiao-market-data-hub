@@ -13,11 +13,33 @@
   'use strict';
 
   var loc = window.location;
+  var isGithubPages = /\.github\.io$/i.test(loc.hostname);
   var isLocalOldPort =
     loc.protocol === 'file:' ||
     ((loc.hostname === '127.0.0.1' || loc.hostname === 'localhost') &&
       ['8080', '8081', '8082', '8083'].indexOf(loc.port) >= 0);
   var HUB_BASE = isLocalOldPort ? 'http://127.0.0.1:8090' : loc.origin;
+  var hubBaseReady = !isGithubPages;
+  var snapshotData = null;
+
+  function resolveCloudBase() {
+    if (hubBaseReady) return Promise.resolve(HUB_BASE);
+    hubBaseReady = true;
+    try {
+      var saved = (localStorage.getItem('ldx_cloud_hub_url') || '').trim().replace(/\/+$/, '');
+      if (saved && /^https?:\/\//i.test(saved)) {
+        HUB_BASE = saved;
+        return Promise.resolve(HUB_BASE);
+      }
+    } catch (_) {}
+    return fetch('data/hub-config.json?t=' + Date.now())
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) {
+        if (cfg && cfg.cloudHubUrl) HUB_BASE = String(cfg.cloudHubUrl).trim().replace(/\/+$/, '');
+        return HUB_BASE;
+      })
+      .catch(function () { return HUB_BASE; });
+  }
 
   var GRADE_META = {
     A: { label: 'A级·官方原始', bg: '#fdecea', color: '#b8292f', border: '#f5c2c7' },
@@ -52,24 +74,27 @@
   }
 
   function fetchJson(path, opts, ms) {
-    return new Promise(function (resolve, reject) {
-      var done = false;
-      var timer = setTimeout(function () {
-        if (!done) { done = true; reject(new Error('8090 数据中枢响应超时')); }
-      }, ms || 5000);
-      fetch(HUB_BASE + path, opts || {})
-        .then(function (r) {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          return r.json().then(function (j) { resolve({ ok: r.ok, data: j }); });
-        })
-        .catch(function (e) {
-          if (done) return;
-          done = true;
-          clearTimeout(timer);
-          reject(e);
-        });
+    return resolveCloudBase().then(function (base) {
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        var timer = setTimeout(function () {
+          if (!done) { done = true; reject(new Error('数据中枢响应超时')); }
+        }, ms || 6000);
+        fetch(base + path, opts || {})
+          .then(function (r) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            if (!r.ok) { reject(new Error('HTTP ' + r.status)); return; }
+            return r.json().then(function (j) { resolve({ ok: true, data: j }); });
+          })
+          .catch(function (e) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            reject(e);
+          });
+      });
     });
   }
 

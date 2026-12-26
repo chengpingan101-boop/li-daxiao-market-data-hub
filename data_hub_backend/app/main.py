@@ -111,6 +111,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in settings.allowed_origins.split(",") if o.strip()],
+    allow_origin_regex=r"^https://([a-z0-9-]+\.github\.io|[a-z0-9-]+\.trycloudflare\.com|[a-z0-9-]+\.onrender\.com|[a-z0-9-]+\.vercel\.app)$",
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
@@ -1033,7 +1034,7 @@ def public_compat_market_live(db: Session = Depends(get_db)):
 
 
 # 仅挂载安全静态资源目录（严禁暴露 server/config.json、.env、SQLite 文件或源码目录）
-for _asset_dir in ("css", "js", "assets"):
+for _asset_dir in ("css", "js", "assets", "data"):
     _full_dir = SITE_ROOT / _asset_dir
     if _full_dir.is_dir():
         app.mount(f"/{_asset_dir}", StaticFiles(directory=str(_full_dir)), name=f"static_{_asset_dir}")

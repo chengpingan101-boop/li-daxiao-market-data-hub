@@ -1,0 +1,5 @@
+{
+  "cloudHubUrl": "https://tracked-voting-restaurants-freelance.trycloudflare.com",
+  "renderDeployUrl": "https://render.com/deploy?repo=https://github.com/chengpingan101-boop/li-daxiao-market-data-hub",
+  "note": "当在 GitHub Pages 等静态站点打开时，自动优先连接 cloudHubUrl 实时 FastAPI 后端；若后端休眠则诚实降级展示带时间戳的历史核验快照。"
+}

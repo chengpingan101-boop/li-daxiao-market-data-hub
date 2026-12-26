@@ -21,7 +21,7 @@ class Settings(BaseSettings):
 
     hub_host: str = "127.0.0.1"
     hub_port: int = 8090
-    allowed_origins: str = "http://127.0.0.1:8080,http://localhost:8080,http://127.0.0.1:8081,http://localhost:8081,http://127.0.0.1:8082,http://localhost:8082,http://127.0.0.1:8090,null"
+    allowed_origins: str = "http://127.0.0.1:8080,http://localhost:8080,http://127.0.0.1:8081,http://localhost:8081,http://127.0.0.1:8082,http://localhost:8082,http://127.0.0.1:8090,https://chengpingan101-boop.github.io,null"
 
     # 本地默认 SQLite，迁移 PostgreSQL 时只需通过 DATABASE_URL 切换
     database_url: str = f"sqlite:///{DEFAULT_DB_PATH.as_posix()}"
