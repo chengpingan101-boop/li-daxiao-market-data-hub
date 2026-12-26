@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API 接口管理中心 · 李氏智能市场数据中枢</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/hub.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="data-hub.html" class="brand">
+        <span class="brand-seal">接口</span>
+        <div class="brand-text">
+          <span class="brand-title">API 接口管理中心</span>
+          <span class="brand-sub">11类数据源治理 · 优先级 · 备用源 · 实测验证 · 审计日志</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="data-hub.html" class="hub-nav-pill">📊 11类数据中心</a>
+        <a href="api-manager.html" class="active">🔌 API 管理</a>
+        <a href="ai-analysis.html" class="hub-nav-pill">🧠 AI 分析中心</a>
+        <a href="industry-chain.html" class="hub-nav-pill">🔗 产业链追踪</a>
+        <a href="ai-engineer.html" class="hub-nav-pill">🤖 接口发现</a>
+        <a href="news.html" class="hub-nav-pill">实时大盘 (8080)</a>
+        <a href="index.html" class="hub-nav-pill">首页</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hub-hero">
+    <div class="container hub-hero-row">
+      <div>
+        <span class="section-num">API MANAGEMENT · 服务端独立运行于 PORT 8090</span>
+        <h1 class="hub-title">API 接口健康监控、优先级调度与白名单审计中心</h1>
+        <p class="hub-lead">
+          严格遵守「未经真实接口验证绝不标记为已连接」原则：所有数据源初始状态均为 <code>unverified</code>，仅在实际 HTTP 实测通过后才显示为已连接；所有密钥仅保存于服务端环境变量，绝不向前端暴露完整密钥。
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <div class="hub-status-pill">
+          <span class="hub-dot" id="hubConnDot"></span>
+          <span id="hubConnText">正在连接 8090 数据中枢...</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-xs" id="refreshAllBtn">↻ 刷新状态</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="hub-alert-box" id="hubOfflineAlert" hidden>
+        <strong>数据中枢 (127.0.0.1:8090) 当前未运行。</strong> 请双击项目根目录 <code>启动数据中枢.bat</code> 启动 Python 3.14 FastAPI 8090 服务（不影响原 8080 网站正常运行）。
+      </div>
+
+      <div class="hub-alert-box ok" id="keySecurityBanner">
+        🔐 <strong>密钥安全隔离状态：</strong>服务端 AI 密钥状态：<code id="maskedKeyText">检测中...</code>（所有密钥仅存服务端环境变量 <code>.env</code>，前端零明文暴露）。
+      </div>
+
+      <div class="hub-kpi-4" id="apiKpiRow">
+        <div class="hub-kpi"><span>已注册接口总数</span><strong id="kpiTotal">0</strong><small>覆盖 A~K 11 大数据类</small></div>
+        <div class="hub-kpi"><span>实测已连接 / 未验证</span><strong id="kpiConn">0 / 0</strong><small>禁止无实测标为已连接</small></div>
+        <div class="hub-kpi"><span>故障 / 暂停接口</span><strong id="kpiFail">0</strong><small>故障显式报警，不伪造替代</small></div>
+        <div class="hub-kpi"><span>累计真实请求次数</span><strong id="kpiReqs">0</strong><small>每次调用写入 SQLite 日志</small></div>
+      </div>
+
+      <!-- API 接口列表 -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header-inline" style="margin-bottom:12px;">
+          <h3>11 大类 API 接口列表与治理控制</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="epCatFilter" style="padding:5px 9px;border-radius:6px;border:1px solid var(--border-strong);font-size:12px;">
+              <option value="all">全部分类 (A~K)</option>
+              <option value="A_market">A. A股行情</option>
+              <option value="B_capital">B. 市场资金</option>
+              <option value="C_news">C. 财经新闻</option>
+              <option value="D_policy">D. 政策信息</option>
+              <option value="E_announcement">E. 公司公告</option>
+              <option value="F_industry">F. 六大产业</option>
+              <option value="G_global">G. 国际市场</option>
+              <option value="H_macro">H. 宏观经济</option>
+              <option value="I_sector_trends">I. 行业动态</option>
+              <option value="J_fundamentals">J. 经营数据</option>
+              <option value="K_risk">K. 市场风险</option>
+            </select>
+            <span id="actionStatusText" style="font-size:12px;color:var(--ink-secondary);"></span>
+          </div>
+        </div>
+        <div class="hub-table-wrap">
+          <table class="hub-table">
+            <thead>
+              <tr>
+                <th>接口名称 / 分类 / 来源</th>
+                <th>可信度 / 连接状态</th>
+                <th>优先级 (越小越先)</th>
+                <th>响应 / 成功率 / 次数 / 限流</th>
+                <th>备用数据源 / 版本</th>
+                <th>最近检查 / 错误原因</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="endpointsTbody">
+              <tr><td colspan="7">加载中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 白名单管理 + 调用历史与审计日志 -->
+      <div class="hub-2col">
+        <div class="card">
+          <h3 style="margin-top:0;">授权域名白名单（防 SSRF）</h3>
+          <form id="whitelistForm" class="hub-form" style="margin-bottom:14px;">
+            <div class="hub-field">
+              <label for="wlDomain">域名（禁止输入 localhost 或内网 IP）</label>
+              <input id="wlDomain" type="text" placeholder="例如：www.szse.cn" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="hub-field">
+                <label for="wlOrg">所属机构</label>
+                <input id="wlOrg" type="text" placeholder="例如：深圳证券交易所" required />
+              </div>
+              <div class="hub-field">
+                <label for="wlGrade">默认可信度等级</label>
+                <select id="wlGrade">
+                  <option value="A">A级·官方原始数据</option>
+                  <option value="B">B级·授权数据服务</option>
+                  <option value="C" selected>C级·可信第三方公开来源</option>
+                </select>
+              </div>
+            </div>
+            <div class="hub-field">
+              <label for="wlPolicy">授权与使用规则</label>
+              <input id="wlPolicy" type="text" value="公开只读合规采集，不绕过登录与访问控制" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-xs">＋ 登记白名单域名</button>
+            <div id="wlMsg" style="font-size:12px;"></div>
+          </form>
+          <div class="hub-table-wrap">
+            <table class="hub-table">
+              <thead><tr><th>域名</th><th>机构</th><th>等级</th></tr></thead>
+              <tbody id="whitelistTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">API 调用历史与系统操作审计日志</h3>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">最近 API 请求日志（含错误日志）</div>
+          <div class="hub-log-box" id="reqLogsBox" style="margin-bottom:14px;">加载中...</div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">安全与管理审计日志</div>
+          <div class="hub-log-box" id="auditLogsBox">加载中...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/hub-common.js"></script>
+  <script src="js/api-manager.js"></script>
+</body>
+</html>

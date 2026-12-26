@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《李大霄投资战略（第三版）》可视化思想图谱</title>
+  <meta name="description" content="以《李大霄投资战略（第三版）》为核心构建的交互式投资观点可视化网站：2007—2024大势曲线、四大风向标罗盘、好股与黑五类光谱、少交易与杠杆模拟器、全书五卷导图及个人余钱投资体检。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-seal">三版</span>
+        <div class="brand-text">
+          <span class="brand-title">李大霄投资战略</span>
+          <span class="brand-sub">第三版 · 观点可视化图谱</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#cycle">01 大势曲线</a>
+        <a href="#barometers">02 四大风向标</a>
+        <a href="#pyramid">03 资产光谱</a>
+        <a href="#simulator">04 交易与杠杆</a>
+        <a href="#chapters">05 五卷导图</a>
+        <a href="#checkup">06 投资体检</a>
+        <a href="reader.html" style="border:1px solid var(--border-strong);background:var(--bg-card);">📚 读书馆</a>
+        <a href="screener.html" style="border:1px solid var(--border-strong);background:var(--bg-card);">选股工作台</a>
+        <a href="quant.html" style="border:1px solid var(--border-strong);background:var(--bg-card);">量化回测</a>
+        <a href="news.html" style="border:1px solid var(--border-strong);background:var(--bg-card);">实时大盘</a>
+        <a href="data-hub.html" style="border:1px solid var(--accent-red);background:#fff8f6;color:var(--accent-red);font-weight:600;">🛰️ 数据中枢</a>
+        <a href="global.html" style="background:var(--accent-red);color:#fff;font-weight:600;">🌍 全球股市大屏</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 首屏：书卷与核心哲学 -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta-row">
+          <span class="edition-badge">经济日报出版社 · 第三版（2007—2024 增补复盘）</span>
+          <span class="hero-caption">三十年证券实战 · 政策与价值混合框架</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-left">
+            <h1 class="hero-title">
+              穿越牛熊的<br />
+              <span class="accent-red">价值坐标</span>与<span class="accent-green">周期纪律</span>
+            </h1>
+            <p class="hero-lead">
+              将<strong>《李大霄投资战略（第三版）》</strong>的核心哲学、四大市场风向标、2007至2024年（含“新国九条”与2635/2689点）历次关键顶底研判，转化为可交互的数据图谱与行为金融沙盘。
+            </p>
+
+            <!-- 九字箴言 -->
+            <div class="motto-strip" aria-label="核心九字箴言">
+              <div class="motto-item">
+                <span class="motto-num">壹</span>
+                <span class="motto-word">做好人</span>
+                <span class="motto-note">修心守正 · 理性淡泊</span>
+              </div>
+              <div class="motto-sep">·</div>
+              <div class="motto-item">
+                <span class="motto-num">贰</span>
+                <span class="motto-word">买好股</span>
+                <span class="motto-note">低估蓝筹 · 远离黑五类</span>
+              </div>
+              <div class="motto-sep">·</div>
+              <div class="motto-item">
+                <span class="motto-num">叁</span>
+                <span class="motto-word">得好报</span>
+                <span class="motto-note">时间复利 · 分享分红</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="global.html" class="btn btn-primary">🌍 进入「全球股市实时动态大屏」</a>
+              <a href="news.html" class="btn btn-outline">每日大盘实时分析</a>
+              <a href="data-hub.html" class="btn btn-outline">🛰️ 智能市场数据中枢</a>
+              <a href="quant.html" class="btn btn-outline">量化回测平台</a>
+              <a href="screener.html" class="btn btn-outline">价值选股工作台</a>
+            </div>
+          </div>
+
+          <!-- 右侧交互式三大基石卡片 -->
+          <div class="hero-right">
+            <div class="pillars-panel">
+              <div class="panel-header">
+                <span class="panel-kicker">核心战略三基石</span>
+                <span class="panel-hint">点击切换精解</span>
+              </div>
+              <div class="pillar-tabs" id="pillarTabs" role="tablist"></div>
+              <div class="pillar-detail" id="pillarDetail"></div>
+              <div class="hero-stats-bar">
+                <div class="stat-cell">
+                  <span class="stat-val">17<small>年</small></span>
+                  <span class="stat-lbl">2007—2024 大势实录</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-val">4<small>大</small></span>
+                  <span class="stat-lbl">客观市场风向标</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-val">9<small>个</small></span>
+                  <span class="stat-lbl">经典顶底里程碑</span>
+                </div>
+                <div class="stat-cell">
+                  <span class="stat-val">5<small>卷</small></span>
+                  <span class="stat-lbl">全书战略体系</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: 2007-2024 大势与经典顶底曲线 -->
+    <section class="section" id="cycle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">01 / 第五部分 · 我眼中的大势（2007—2024）</span>
+            <h2 class="section-title">A股十七年牛熊周期与经典顶底图谱</h2>
+            <p class="section-desc">
+              点击曲线上的任意历史标记点，或启动时间轴漫游，复盘从 <strong>6124 长期顶部</strong>、<strong>1664 融冰大底</strong>、<strong>5178 地球顶</strong>、<strong>2850 婴儿底</strong>，直至第三版重磅增补的 <strong>2024 年 2635 深蹲底与新“国九条”</strong> 的估值数据与战略逻辑。
+            </p>
+          </div>
+          <div class="cycle-controls">
+            <div class="filter-group" id="milestoneFilters" role="group" aria-label="筛选节点">
+              <button class="chip active" data-filter="all">全部节点 (9)</button>
+              <button class="chip" data-filter="bottom">历史大底 · 勇气</button>
+              <button class="chip" data-filter="top">历史大顶 · 淡泊</button>
+              <button class="chip" data-filter="v3">第三版新增 (2024)</button>
+            </div>
+            <div class="playback-group">
+              <button class="btn-icon" id="prevMilestone" title="上一个节点" aria-label="上一个节点">←</button>
+              <button class="btn-sm" id="playTimeline">▶ 自动漫游</button>
+              <button class="btn-icon" id="nextMilestone" title="下一个节点" aria-label="下一个节点">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cycle-layout">
+          <!-- SVG 交互曲线容器 -->
+          <div class="card chart-card">
+            <div class="chart-toolbar">
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot dot-bottom"></i>历史大底（需要勇气）</span>
+                <span class="legend-item"><i class="dot dot-top"></i>历史大顶（需要淡泊）</span>
+                <span class="legend-item"><i class="dot dot-v3"></i>2024 第三版增补重点</span>
+              </div>
+              <span class="chart-unit">上证综指代表性走势（点）</span>
+            </div>
+            <div class="svg-wrapper" id="cycleChartContainer"></div>
+            <div class="milestone-strip" id="milestoneStrip"></div>
+          </div>
+
+          <!-- 右侧节点档案详卡 -->
+          <aside class="card dossier-card" id="milestoneDossier" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: 股市四大风向标交互罗盘 -->
+    <section class="section section-alt" id="barometers">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">02 / 第二部分 · 判断大势的风向标</span>
+            <h2 class="section-title">股市四大风向标 · 交互式大势研判罗盘</h2>
+            <p class="section-desc">
+              李大霄指出：“从众是要付出代价的。”穿透市场情绪迷雾，应观察<strong>产业资本增减持、市场整体估值、中央汇金动向、社保长线资金</strong>四大客观风向标。拖动滑块或载入历史经典场景，实时推演大势信号。
+            </p>
+          </div>
+        </div>
+
+        <!-- 历史预设快捷切换 -->
+        <div class="preset-bar">
+          <span class="preset-label">载入历史实景：</span>
+          <div class="preset-buttons" id="barometerPresets"></div>
+        </div>
+
+        <div class="barometer-grid">
+          <!-- 左侧：四维度调节面板 -->
+          <div class="card barometer-controls-card">
+            <div id="barometerSliders" class="slider-stack"></div>
+            <div class="preset-note-box" id="presetNoteBox">
+              拖动上方四个风向标滑块，观察估值与聪明资金合力如何改变市场定位。
+            </div>
+          </div>
+
+          <!-- 右侧：仪表盘 + 四维雷达图 + 战略诊断 -->
+          <div class="card barometer-visual-card">
+            <div class="visual-pair">
+              <div class="gauge-box">
+                <div class="sub-label">李氏综合大势温度计</div>
+                <div id="gaugeSvgContainer"></div>
+              </div>
+              <div class="radar-box">
+                <div class="sub-label">四大风向标合力雷达</div>
+                <div id="radarSvgContainer"></div>
+              </div>
+            </div>
+            <div class="verdict-panel" id="barometerVerdict"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: 资产光谱与风险金字塔 + 好股 vs 黑五类 -->
+    <section class="section" id="pyramid">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">03 / 第一部分 & 第三版生态重塑</span>
+            <h2 class="section-title">投资风险金字塔与「好股 vs 黑五类」光谱</h2>
+            <p class="section-desc">
+              在全面注册制与 2024 年新“国九条”强监管、常态化退市的新生态下，资产分化成为铁律。点击金字塔各层级审视资金匹配规则，并对比核心蓝筹与“黑五类”的本质差异。
+            </p>
+          </div>
+        </div>
+
+        <div class="pyramid-compare-grid">
+          <!-- 左：交互风险金字塔 -->
+          <div class="card pyramid-card">
+            <div class="card-header-inline">
+              <h3>投资品种风险与资金匹配金字塔</h3>
+              <span class="micro-badge">点击层级查看铁律</span>
+            </div>
+            <div class="pyramid-interactive">
+              <div id="pyramidSvgContainer" class="pyramid-svg-wrap"></div>
+              <div id="pyramidDetail" class="pyramid-detail-box"></div>
+            </div>
+          </div>
+
+          <!-- 右：好股票 vs 黑五类 对比矩阵 -->
+          <div class="card compare-card">
+            <div class="card-header-inline">
+              <h3>好股票（核心资产） vs 黑五类（风险警示）</h3>
+              <span class="micro-badge badge-gold">新国九条时代对照</span>
+            </div>
+            <div class="compare-header-row">
+              <div class="col-dim">评估维度</div>
+              <div class="col-good">好股票 · 拥抱价值</div>
+              <div class="col-bad">黑五类 · 坚决远离</div>
+            </div>
+            <div id="stockCompareList" class="compare-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: 少交易复利 vs 高频交易与杠杆损耗模拟器 + 逆向心态 -->
+    <section class="section section-alt" id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">04 / 第一 & 第三部分 · 人性、频率与杠杆</span>
+            <h2 class="section-title">「少交易」复利沙盘与杠杆风险演示</h2>
+            <p class="section-desc">
+              “交易的最高境界是少交易”，“杠杆是A股一切悲剧的根源”。调整初始余钱、持有年限、年换手次数与杠杆倍数，直观对比<strong>沉稳价值复利</strong>与<strong>高频追涨杀跌 / 加杠杆（含模拟 40% 熊市深蹲冲击）</strong>的财富分化结局。
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <!-- 左侧参数控制 -->
+          <div class="card sim-controls">
+            <h3>沙盘参数设定</h3>
+
+            <div class="sim-field">
+              <div class="sim-field-head">
+                <label for="simCapital">初始余钱本金</label>
+                <span class="mono-val" id="simCapitalVal">10 万元</span>
+              </div>
+              <input type="range" id="simCapital" min="5" max="200" step="5" value="10" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-head">
+                <label for="simYears">长期投资年限</label>
+                <span class="mono-val" id="simYearsVal">15 年</span>
+              </div>
+              <input type="range" id="simYears" min="5" max="30" step="1" value="15" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-head">
+                <label for="simReturn">好股票年化综合回报（含分红）</label>
+                <span class="mono-val" id="simReturnVal">9.0%</span>
+              </div>
+              <input type="range" id="simReturn" min="5" max="15" step="0.5" value="9" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-head">
+                <label for="simTurnover">冲动派年换手次数（追涨杀跌）</label>
+                <span class="mono-val" id="simTurnoverVal">24 次/年</span>
+              </div>
+              <input type="range" id="simTurnover" min="2" max="60" step="2" value="24" />
+              <div class="field-hint">包含印花税/佣金摩擦及“买高卖低”人性行为损耗</div>
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-head">
+                <label for="simLeverage">冲动派杠杆倍数</label>
+                <span class="mono-val" id="simLeverageVal">1.0x（无杠杆）</span>
+              </div>
+              <input type="range" id="simLeverage" min="1" max="3" step="0.5" value="1" />
+              <div class="field-hint">沙盘将在第 6 年模拟类似 2008 / 2015 年的 -42% 极端熊市回撤</div>
+            </div>
+
+            <div class="sim-quote">
+              “财富从冲动者手中流向沉稳者手中；在股市赚钱，你必须考全班前5名。”
+            </div>
+          </div>
+
+          <!-- 右侧曲线图与数据对比 -->
+          <div class="card sim-output">
+            <div class="sim-kpis" id="simKpis"></div>
+            <div class="svg-wrapper" id="simChartContainer"></div>
+            <div class="sim-callout" id="simCallout"></div>
+          </div>
+        </div>
+
+        <!-- 逆向心态四象限 -->
+        <div class="sub-section-title">
+          <h3>淡泊与勇气：第三部分「逆向心理修炼」四维卡片</h3>
+        </div>
+        <div class="mindset-grid" id="mindsetGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 05: 全书五大部分全景知识导图 -->
+    <section class="section" id="chapters">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">05 / 全书目录结构化导览</span>
+            <h2 class="section-title">《李大霄投资战略（第三版）》五卷全景知识导图</h2>
+            <p class="section-desc">
+              按原书五大篇章脉络系统梳理核心章节与金句要义。支持按篇章切换或输入关键词实时检索全书观点。
+            </p>
+          </div>
+          <div class="search-box">
+            <input type="search" id="chapterSearch" placeholder="检索观点：如 淡泊、余钱、风向标、国九条、杠杆..." aria-label="检索全书观点" />
+          </div>
+        </div>
+
+        <div class="part-tabs" id="partTabs" role="tablist"></div>
+        <div id="partContent" class="part-content"></div>
+      </div>
+    </section>
+
+    <!-- Section 06: 个人余钱与价值投资体检 -->
+    <section class="section section-alt" id="checkup">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">06 / 导读 · 投资成功的条件自测</span>
+            <h2 class="section-title">个人「余钱与价值投资」定力体检表</h2>
+            <p class="section-desc">
+              对照书中反复强调的投资成功前置条件，勾选你当前真实做到的条目，即刻生成你的“李氏价值定力评分卡”与改进建议。
+            </p>
+          </div>
+        </div>
+
+        <div class="checkup-grid">
+          <div class="card checklist-card">
+            <div class="checklist-toolbar">
+              <span>请如实勾选符合你现状的条目：</span>
+              <div class="checklist-btns">
+                <button class="btn-text" id="checkAllBtn">全选理想状态</button>
+                <button class="btn-text" id="clearCheckBtn">重置清零</button>
+              </div>
+            </div>
+            <div id="checklistContainer" class="checklist-items"></div>
+          </div>
+
+          <aside class="card score-card" id="scoreCard" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">《李大霄投资战略（第三版）》可视化思想图谱</div>
+        <p class="footer-note">
+          内容依据经济日报出版社《李大霄投资战略（第三版）》公开书目脉络、核心价值投资观点及 2007—2024 年历史市场复盘整理制作。
+        </p>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>免责声明：</strong>本站仅用于金融图书读书笔记与投资哲学可视化学习，历史点位与模拟沙盘均为教学演示用途，不构成任何具体股票买卖或证券投资建议。市场有风险，投资须谨慎。
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dynamic-client.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>李大霄投资战略（第三版）· 动态网站启动按钮</title>
+  <HTA:APPLICATION
+    ID="LdxDynamicLauncher"
+    APPLICATIONNAME="李大霄投资战略动态网站启动器"
+    BORDER="dialog"
+    BORDERSTYLE="normal"
+    CAPTION="yes"
+    MAXIMIZEBUTTON="no"
+    MINIMIZEBUTTON="yes"
+    SHOWINTASKBAR="yes"
+    SINGLEINSTANCE="yes"
+    SCROLL="no"
+  />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px;
+      background: #f7f4ee;
+      color: #17191c;
+      font-family: "Microsoft YaHei", sans-serif;
+      text-align: center;
+    }
+    .card {
+      background: #fffdf9;
+      border: 1px solid #d9cfbe;
+      border-top: 4px solid #b8292f;
+      border-radius: 12px;
+      padding: 22px 20px;
+    }
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      border: 3px solid #17191c;
+      margin: 0 auto 10px;
+      display: block;
+      image-rendering: pixelated;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #17191c;
+    }
+    .sub {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 18px;
+    }
+    .big-btn {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: #b8292f;
+      border: 2px solid #8f1d22;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .big-btn:hover {
+      background: #9c2026;
+    }
+    .status {
+      margin-top: 14px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: #f4efe6;
+      color: #4e545e;
+      border: 1px solid #e2dacb;
+    }
+    .status.ok {
+      background: #fdf2f2;
+      color: #b8292f;
+      border-color: #eab5b7;
+      font-weight: 700;
+    }
+    .mini-row {
+      margin-top: 12px;
+      font-size: 12px;
+    }
+    .mini-btn {
+      border: 1px solid #cfc4b0;
+      background: #fffdf9;
+      color: #4e545e;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      margin: 0 4px;
+      font-size: 12px;
+    }
+    .mini-btn:hover {
+      border-color: #b8292f;
+      color: #b8292f;
+    }
+  </style>
+  <script language="VBScript">
+    Option Explicit
+    Dim gShell, gRootDir
+
+    Sub Window_OnLoad()
+      window.resizeTo 430, 390
+      Set gShell = CreateObject("WScript.Shell")
+      Dim fullPath, pos
+      fullPath = Replace(document.location.pathname, "/", "\")
+      If Left(fullPath, 1) = "\" And Mid(fullPath, 3, 1) = ":" Then
+        fullPath = Mid(fullPath, 2)
+      End If
+      pos = InStrRev(fullPath, "\")
+      gRootDir = Left(fullPath, pos)
+      CheckStatus
+    End Sub
+
+    Function IsServerUp()
+      On Error Resume Next
+      Dim http
+      Set http = CreateObject("MSXML2.XMLHTTP")
+      http.Open "GET", "http://127.0.0.1:8080/api/status?t=" & Timer, False
+      http.Send
+      If Err.Number = 0 And http.Status = 200 Then
+        IsServerUp = True
+      Else
+        IsServerUp = False
+      End If
+      Err.Clear
+      On Error GoTo 0
+    End Function
+
+    Sub CheckStatus()
+      Dim st
+      Set st = document.getElementById("statusBox")
+      If IsServerUp() Then
+        st.className = "status ok"
+        st.innerHTML = "动态网站运行中：http://127.0.0.1:8080/（DeepSeek 像素李老师 + 人民日报/央视财经已就绪）"
+        document.getElementById("launchBtn").innerText = "打开动态网站（已运行）"
+      Else
+        st.className = "status"
+        st.innerHTML = "待机状态：点击上方大按钮一键启动全栈动态网站"
+        document.getElementById("launchBtn").innerText = "🚀 启动动态网站"
+      End If
+    End Sub
+
+    Sub StartDynamicSite()
+      Dim st, cmd
+      Set st = document.getElementById("statusBox")
+      If IsServerUp() Then
+        gShell.Run "http://127.0.0.1:8080/", 1, False
+        CheckStatus
+        Exit Sub
+      End If
+      st.className = "status"
+      st.innerHTML = "正在启动全栈动态网站服务（127.0.0.1:8080）..."
+      cmd = "powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File """ & gRootDir & "server\app-server.ps1"" -Port 8080 -OpenPath ""/"""
+      gShell.Run cmd, 0, False
+      window.setTimeout "CheckStatus", 2400, "VBScript"
+    End Sub
+
+    Sub OpenNewsPage()
+      If Not IsServerUp() Then
+        StartDynamicSite
+      Else
+        gShell.Run "http://127.0.0.1:8080/news.html", 1, False
+      End If
+    End Sub
+
+    Sub StopDynamicSite()
+      On Error Resume Next
+      gShell.Run "powershell -NoProfile -Command ""Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*app-server.ps1*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }""", 0, True
+      window.setTimeout "CheckStatus", 900, "VBScript"
+      On Error GoTo 0
+    End Sub
+  </script>
+</head>
+<body>
+  <div class="card">
+    <img src="assets/li-daxiao-pixel.png" alt="像素李老师" class="avatar" />
+    <h1>《李大霄投资战略（第三版）》</h1>
+    <div class="sub">全栈动态网站 · DeepSeek 像素李老师 · 央媒实时桥接</div>
+    <button type="button" class="big-btn" id="launchBtn" onclick="StartDynamicSite()">🚀 启动动态网站</button>
+    <div class="status" id="statusBox">正在检测服务状态...</div>
+    <div class="mini-row">
+      <button type="button" class="mini-btn" onclick="OpenNewsPage()">直达实时大盘</button>
+      <button type="button" class="mini-btn" onclick="CheckStatus()">刷新状态</button>
+      <button type="button" class="mini-btn" onclick="StopDynamicSite()">停止后台服务</button>
+    </div>
+  </div>
+</body>
+</html>

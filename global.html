@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球股市实时动态全景大屏 ·《李大霄投资战略（第三版）》</title>
+  <meta name="description" content="全球15大核心股票市场实时动态变化全景大屏：动态资金流光世界地图、24小时全球股市接力动画回放、全球PE估值星云气泡图、全景市场热力矩阵与像素李老师DeepSeek联动点评。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/global.css" />
+</head>
+<body class="global-dark-body">
+  <!-- 顶部导航（深空金融作战风格） -->
+  <header class="site-header global-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-seal">全球</span>
+        <div class="brand-text">
+          <span class="brand-title">全球股市动态全景大屏</span>
+          <span class="brand-sub">GLOBAL PULSE · 跨市场估值与 24H 资金接力</span>
+        </div>
+      </a>
+      <nav class="main-nav global-nav" aria-label="全球大屏导航">
+        <a href="#world-map-section" class="active">🌍 全球脉搏图</a>
+        <a href="#relay-section">⚡ 24H接力赛</a>
+        <a href="#galaxy-section">✨ 估值星云</a>
+        <a href="#global-quant-section">🧮 全球量化配置</a>
+        <a href="quant.html" class="gnav-pill" style="border-color:#ef4444;color:#fca5a5;">进入完整量化平台 →</a>
+        <a href="news.html" class="gnav-pill">实时大盘</a>
+        <a href="screener.html" class="gnav-pill">选股工作台</a>
+        <a href="index.html" class="gnav-pill">思想图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 顶部世界时钟 + 实时状态与大屏控制带 -->
+    <section class="command-bar">
+      <div class="container command-bar-inner">
+        <div class="world-clocks" id="worldClocks"></div>
+
+        <div class="command-controls">
+          <span class="live-feed-pill" id="globalFeedBadge">
+            <i class="g-dot" id="globalFeedDot"></i>
+            <span id="globalFeedText">正在同步全球 15 大指数...</span>
+          </span>
+          <button type="button" class="cmd-btn" id="toggleColorSchemeBtn" title="切换红涨绿跌或国际绿涨红跌">配色：A股红涨绿跌</button>
+          <button type="button" class="cmd-btn active" id="togglePulseSimBtn" title="开启实时脉动效果">⚡ 动态脉搏：开</button>
+          <button type="button" class="cmd-btn cmd-btn-gold" id="refreshGlobalBtn">↻ 立即同步</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 全球宏观脉搏 KPI 速览条 -->
+    <section class="global-kpi-strip">
+      <div class="container global-kpi-grid" id="globalKpiGrid"></div>
+    </section>
+
+    <!-- 模块 01：震撼核心 —— 全球股市动态脉搏世界地图 + 焦点深度档案 -->
+    <section class="g-section" id="world-map-section">
+      <div class="container">
+        <div class="g-section-head">
+          <div>
+            <span class="g-kicker">01 / LIVE GLOBAL MARKET PULSE MAP · 把眼光更多地放在其他市场</span>
+            <h1 class="g-title">全球 15 大股市实时脉搏与跨洋资金流光图</h1>
+          </div>
+          <div class="map-region-filters" id="regionFilterBtns">
+            <button type="button" class="g-chip active" data-region="all">全球 15 市场</button>
+            <button type="button" class="g-chip" data-region="apac">亚太 (7)</button>
+            <button type="button" class="g-chip" data-region="europe">欧洲 (3)</button>
+            <button type="button" class="g-chip" data-region="americas">美洲 (5)</button>
+          </div>
+        </div>
+
+        <div class="map-warroom-grid">
+          <!-- 左：动态 SVG 世界金融地图 -->
+          <div class="g-card map-stage-card">
+            <div class="map-hud-top">
+              <div class="map-hud-legend">
+                <span><i class="hud-dot up"></i>上涨市场（光环脉动）</span>
+                <span><i class="hud-dot down"></i>下跌市场</span>
+                <span><i class="hud-dot arc"></i>跨时区资金传导流光</span>
+              </div>
+              <span class="map-hud-clock" id="mapSessionLabel">当前活跃交投区：计算中...</span>
+            </div>
+            <div class="world-map-wrap" id="worldMapContainer"></div>
+            <div class="map-bottom-ticker" id="mapBottomTicker"></div>
+          </div>
+
+          <!-- 右：选中市场焦点档案 + 实时分时波浪 + 像素李老师一键点评 -->
+          <aside class="g-card spotlight-card" id="marketSpotlightCard" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 02：24小时全球股市动态接力回放 + 估值/涨跌动态排行 -->
+    <section class="g-section g-section-alt" id="relay-section">
+      <div class="container">
+        <div class="g-section-head">
+          <div>
+            <span class="g-kicker">02 / 24-HOUR GLOBAL RELAY &amp; VALUATION ARENA</span>
+            <h2 class="g-title">24 小时全球股市动态接力回放 &amp; 估值高低榜</h2>
+          </div>
+          <div class="relay-mode-btns" id="barMetricTabs">
+            <button type="button" class="g-chip active" data-bmetric="pct">📈 今日动态涨跌幅 (%)</button>
+            <button type="button" class="g-chip" data-bmetric="pe">💎 全球 PE 估值洼地对比</button>
+            <button type="button" class="g-chip" data-bmetric="divYield">💰 全球股息率对比 (%)</button>
+          </div>
+        </div>
+
+        <!-- 24小时接力播放器 -->
+        <div class="g-card relay-player-card">
+          <div class="relay-controls-row">
+            <button type="button" class="cmd-btn cmd-btn-red" id="playRelayBtn">▶ 播放 24H 全球接力动画</button>
+            <div class="relay-slider-wrap">
+              <input type="range" id="relayHourSlider" min="0" max="23.5" step="0.5" value="2" aria-label="24小时全球交易时段" />
+            </div>
+            <span class="relay-time-badge" id="relayTimeBadge">北京时间 10:00 (02:00 UTC)</span>
+          </div>
+          <div class="relay-story-line" id="relayStoryLine">
+            拖动时间轴或点击「播放 24H 全球接力动画」，见证全球资本从悉尼、东京、上海、香港一路接力至伦敦、纽约的实时动态波浪！
+          </div>
+        </div>
+
+        <!-- 动态排序赛马柱状图 -->
+        <div class="g-card race-chart-card">
+          <div id="globalRaceBars" class="race-bars-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 03：全球估值×涨跌星云气泡图 + 全景市场热力矩阵 -->
+    <section class="g-section" id="galaxy-section">
+      <div class="container">
+        <div class="g-section-head">
+          <div>
+            <span class="g-kicker">03 / VALUATION GALAXY &amp; GLOBAL HEATMAP MOSAIC</span>
+            <h2 class="g-title">全球核心资产「估值星云气泡图」与全景热力矩阵</h2>
+          </div>
+        </div>
+
+        <div class="galaxy-heatmap-grid">
+          <div class="g-card">
+            <div class="g-card-head">
+              <h3>市盈率 PE × 今日涨跌 × 总市值 气泡星云</h3>
+              <span class="g-micro-tag">左侧为李氏全球估值洼地</span>
+            </div>
+            <div class="svg-wrapper" id="galaxySvgContainer"></div>
+          </div>
+
+          <div class="g-card">
+            <div class="g-card-head">
+              <h3>全球股市全景热力马赛克（按市值比例呈现）</h3>
+              <span class="g-micro-tag">点击任意方块聚焦洞察</span>
+            </div>
+            <div class="heatmap-groups" id="globalHeatmapGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 04：接入量化工具 —— 全球跨市场多因子量化配置引擎 -->
+    <section class="g-section g-section-alt" id="global-quant-section">
+      <div class="container">
+        <div class="g-section-head">
+          <div>
+            <span class="g-kicker">04 / GLOBAL CROSS-MARKET QUANT ENGINE · 接入量化工具</span>
+            <h2 class="g-title">全球股市实时量化因子打分 &amp; 跨市场最优仓位引擎</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="cmd-btn cmd-btn-gold" id="syncGlobalQuantToServerBtn">💾 保存方案并同步至量化平台</button>
+            <a href="quant.html" class="cmd-btn cmd-btn-red">进入完整量化回测平台 →</a>
+          </div>
+        </div>
+
+        <div class="gquant-grid">
+          <!-- 左：全球量化因子权重调节 -->
+          <div class="g-card gquant-controls">
+            <div class="g-card-head">
+              <h3>量化模型超参数（实时重算 15 市场权重）</h3>
+              <span class="g-micro-tag">零杠杆约束</span>
+            </div>
+
+            <div class="gq-slider">
+              <div class="gq-slider-head">
+                <label for="gqValWeight">低估值 PE 倒数因子权重 (E/P)</label>
+                <span class="mono-val" id="gqValWeightVal" style="color:#f4d38c;">45%</span>
+              </div>
+              <input type="range" id="gqValWeight" min="0" max="100" step="5" value="45" />
+            </div>
+
+            <div class="gq-slider">
+              <div class="gq-slider-head">
+                <label for="gqDivWeight">高股息红利因子权重 (Yield)</label>
+                <span class="mono-val" id="gqDivWeightVal" style="color:#f4d38c;">40%</span>
+              </div>
+              <input type="range" id="gqDivWeight" min="0" max="100" step="5" value="40" />
+            </div>
+
+            <div class="gq-slider">
+              <div class="gq-slider-head">
+                <label for="gqMomWeight">短期动量 / 逆向均值回归因子</label>
+                <span class="mono-val" id="gqMomWeightVal" style="color:#38bdf8;">-15% (逆向)</span>
+              </div>
+              <input type="range" id="gqMomWeight" min="-50" max="50" step="5" value="-15" />
+              <div style="font-size:11px;color:#94a3b8;margin-top:2px;">负值 = 李氏逆向思维（跌出洼地加仓）；正值 = 趋势动量追强</div>
+            </div>
+
+            <div class="gq-slider">
+              <div class="gq-slider-head">
+                <label for="gqMaxPeCap">高估市场剔除阈值（PE 上限）</label>
+                <span class="mono-val" id="gqMaxPeCapVal" style="color:#fca5a5;">≤ 22x</span>
+              </div>
+              <input type="range" id="gqMaxPeCap" min="12" max="38" step="1" value="22" />
+            </div>
+
+            <div class="gq-slider">
+              <div class="gq-slider-head">
+                <label for="gqBudget">计划全球分散配置余钱</label>
+                <span class="mono-val" id="gqBudgetVal" style="color:#f4d38c;">100 万元</span>
+              </div>
+              <input type="range" id="gqBudget" min="20" max="500" step="10" value="100" />
+            </div>
+
+            <div class="gq-summary-kpis" id="gqSummaryKpis"></div>
+            <div class="gq-sync-msg" id="gqSyncMsg" hidden></div>
+          </div>
+
+          <!-- 右：量化模型输出的全球目标仓位分配表 -->
+          <div class="g-card gquant-table-card">
+            <div class="g-card-head">
+              <h3>模型实时输出：全球核心指数 ETF 量化配置清单</h3>
+              <span class="g-micro-tag" id="gqSelectedCountBadge">入选 0 市场</span>
+            </div>
+            <div class="gq-table-scroll">
+              <table class="gq-table">
+                <thead>
+                  <tr>
+                    <th>市场指数</th>
+                    <th>量化综合分</th>
+                    <th>PE / 股息</th>
+                    <th>建议目标仓位</th>
+                    <th>配置金额</th>
+                    <th>量化信号</th>
+                  </tr>
+                </thead>
+                <tbody id="gqAllocTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="border-top:1px solid #1e293b;">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">全球股市实时动态全景大屏 ·《李大霄投资战略（第三版）》</div>
+        <p class="footer-note">
+          呼应第二部分「把眼光更多地放在其他市场」：通过跨市场估值、股息率与 24 小时动态走势对比，看清全球高低估值水位与长期价值坐标。
+        </p>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>数据说明与免责声明：</strong>在线动态模式下优先通过服务端与公开行情接口同步全球主要指数实时报价；在休市或离线环境下自动启用仿真脉搏演练以便直观体验动态变化。本站内容仅供金融可视化学习参考，不构成投资建议。
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dynamic-client.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/global-data.js"></script>
+  <script src="js/global.js"></script>
+</body>
+</html>

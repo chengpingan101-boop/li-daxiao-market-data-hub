@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 智能分析中心 · 事实与推断严格隔离 · 李氏智能市场数据中枢</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/hub.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="ai-analysis.html" class="brand">
+        <span class="brand-seal">研报</span>
+        <div class="brand-text">
+          <span class="brand-title">AI 智能分析中心</span>
+          <span class="brand-sub">严格区分客观事实与 AI 推演 · 自动隔离 D 级未核实数据</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="data-hub.html" class="hub-nav-pill">📊 11类数据中心</a>
+        <a href="api-manager.html" class="hub-nav-pill">🔌 API 管理</a>
+        <a href="ai-analysis.html" class="active">🧠 AI 分析中心</a>
+        <a href="industry-chain.html" class="hub-nav-pill">🔗 产业链追踪</a>
+        <a href="ai-engineer.html" class="hub-nav-pill">🤖 接口发现</a>
+        <a href="news.html" class="hub-nav-pill">实时大盘 (8080)</a>
+        <a href="index.html" class="hub-nav-pill">首页</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hub-hero">
+    <div class="container hub-hero-row">
+      <div>
+        <span class="section-num">AI RESEARCH CENTER · FACT VS INFERENCE ISOLATION</span>
+        <h1 class="hub-title">AI 智能市场分析中心（八段式强结构化输出）</h1>
+        <p class="hub-lead">
+          每一份报告均强制按<strong>【客观事实】【数据来源】【事件背景】【产业链影响】【可能受益方向】【反向风险】【后续观察指标】【AI推断与事实的区别】</strong>八大板块输出；系统仅引用经六阶段校验的 A/B/C 级入库记录，自动排除 D 级未核实信息，严禁将新闻炒作等同于企业真实业绩增长，严禁输出确定性买卖建议。
+        </p>
+      </div>
+      <div class="hub-status-pill">
+        <span class="hub-dot" id="hubConnDot"></span>
+        <span id="hubConnText">连接中...</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="hub-alert-box" id="hubOfflineAlert" hidden>
+        <strong>数据中枢 (127.0.0.1:8090) 当前未运行。</strong> 请双击项目根目录 <code>启动数据中枢.bat</code> 启动 FastAPI 服务。
+      </div>
+
+      <!-- 生成新研报控制条 -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header-inline" style="margin-bottom:10px;">
+          <h3>生成新一期「事实与推断隔离」研究报告</h3>
+          <span style="font-size:12px;color:var(--ink-muted);">服务端 AI 密钥：<code id="aiModeKeyBadge">检测中...</code></span>
+        </div>
+        <form id="aiGenForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+          <div class="hub-field" style="flex:2;min-width:240px;">
+            <label for="aiTopicInput">研究主题（如：今日市场全景复盘 / 政策催化与风险 / 真实订单追踪）</label>
+            <input id="aiTopicInput" type="text" value="今日市场全景复盘" required />
+          </div>
+          <div class="hub-field" style="flex:1;min-width:160px;">
+            <label for="aiSectorSel">聚焦重点产业（可选）</label>
+            <select id="aiSectorSel">
+              <option value="">全市场全景（不限产业）</option>
+              <option value="ai">人工智能</option>
+              <option value="semiconductor">半导体</option>
+              <option value="robotics">机器人</option>
+              <option value="satellite_internet">卫星互联网</option>
+              <option value="optical_comm">光通信</option>
+              <option value="new_energy">新能源</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-xs" id="aiGenBtn">⚡ 基于已核验数据生成研报</button>
+        </form>
+        <div id="aiGenMsg" style="font-size:12.5px;margin-top:8px;"></div>
+      </div>
+
+      <div class="hub-2col">
+        <!-- 左侧历史报告列表 -->
+        <div class="card">
+          <h3 style="margin-top:0;">历史分析报告档案</h3>
+          <div id="reportsListBox" style="display:flex;flex-direction:column;gap:8px;">加载中...</div>
+        </div>
+
+        <!-- 右侧八段式详情 -->
+        <div class="card" id="reportDetailCard">
+          <div style="font-size:13px;color:var(--ink-muted);padding:18px 0;">
+            请在左侧选择一份历史研报，或点击上方按钮基于数据库内已校验的 A/B/C 级数据实时生成新报告。
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/hub-common.js"></script>
+  <script src="js/ai-analysis.js"></script>
+</body>
+</html>

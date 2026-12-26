@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李氏价值量化研究与回测平台 ·《李大霄投资战略（第三版）》</title>
+  <meta name="description" content="将《李大霄投资战略（第三版）》转化为可回测、可压力测试、可导出Python代码的量化策略工具：2007—2024历史周期回测、四大风向标动态择时仓位、水下回撤分析、500路径蒙特卡洛压力测试与聚宽/QMT/Pandas量化策略代码生成。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/quant.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-seal">量化</span>
+        <div class="brand-text">
+          <span class="brand-title">李氏价值量化回测平台</span>
+          <span class="brand-sub">因子择时 · 历史回测 · 蒙特卡洛 · Python代码</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="量化平台导航">
+        <a href="#live-quant-hub" class="active">⚡ 实时信号联动</a>
+        <a href="#backtest-section">01 周期回测</a>
+        <a href="#csv-kline-section">02 实盘CSV回测</a>
+        <a href="#montecarlo-section">03 蒙特卡洛</a>
+        <a href="#code-section">04 Python/QMT</a>
+        <a href="global.html" style="background:var(--accent-red);color:#fff;font-weight:600;">🌍 全球大屏</a>
+        <a href="news.html" class="nav-pill-link">实时大盘</a>
+        <a href="screener.html" class="nav-pill-link">选股工作台</a>
+        <a href="index.html" class="nav-pill-link">思想图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 顶部量化架构概览 -->
+    <section class="quant-hero">
+      <div class="container">
+        <div class="quant-hero-top">
+          <div>
+            <span class="edition-badge">Quantitative Value Engine · 2007Q1—2024Q4（72季度）</span>
+            <h1 class="quant-title">把<span class="accent-red">《李大霄投资战略》</span>写成可回测的量化系统</h1>
+            <p class="quant-lead">
+              将“低估蓝筹 + 高股息红利 + 四大风向标逆向择时 + 黑五类硬剔除 + 少交易零杠杆”转化为严密的数学规则，在 2007—2024 历次牛熊大周期中量化验证 <strong>CAGR、夏普比率、最大回撤、卡玛比率与超额 Alpha</strong>，并一键导出可直接接入聚宽 / QMT / Backtrader 的 Python 量化策略代码。
+            </p>
+          </div>
+          <div class="quant-formula-box">
+            <div class="formula-title">量化信号核心方程</div>
+            <div class="formula-code">
+              <code>TargetPos(t) = clip(Pos_base + k · Barometer(t), MinPos, MaxPos)</code>
+              <code>Score(i) = w_v·Z(E/P,B/P) + w_d·Z(Div−Rf) + w_q·Z(Quality)</code>
+              <code>Filter(i) = (PE &lt; 50) ∧ (¬ST) ∧ (¬BlackFive) ∧ (Leverage == 1.0)</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- 一键量化策略模板 -->
+        <div class="quant-presets-row" id="quantPresets"></div>
+        <div class="quant-preset-desc" id="quantPresetDesc"></div>
+
+        <!-- 全站数据实时联动信号中枢（联动全球大屏 + 实时大盘 + 选股池 + 服务端快照） -->
+        <div class="live-quant-hub-grid" id="live-quant-hub">
+          <div class="card lqh-card">
+            <div class="lqh-head">
+              <span class="lqh-tag">⚡ 今日量化实盘信号（全站联动）</span>
+              <button type="button" class="btn-mini" id="saveSnapshotBtn">💾 保存当前回测快照</button>
+            </div>
+            <div id="liveSignalSummary" class="lqh-body">正在同步实时大盘与选股组合数据...</div>
+          </div>
+          <div class="card lqh-card">
+            <div class="lqh-head">
+              <span class="lqh-tag">🌍 全球大屏量化同步方案</span>
+              <a href="global.html#global-quant-section" class="btn-text" style="font-size:12px;">调整全球模型 ↗</a>
+            </div>
+            <div id="globalPlanSyncBox" class="lqh-body">正在读取全球跨市场量化方案...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 01：策略参数台 + 净值曲线 / 动态仓位 / 水下回撤 -->
+    <section class="section" id="backtest-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">01 / 多周期量化回测引擎（2007—2024）</span>
+            <h2 class="section-title">参数实验室与策略净值 · 回撤 · 仓位联动回测</h2>
+            <p class="section-desc">
+              调节左侧任意因子权重、四大风向标择时仓位区间、再平衡频率、交易滑点或杠杆倍数，右侧实时重算全周期绩效指标并对比<strong>基准指数</strong>与<strong>“黑五类”反面组合</strong>。
+            </p>
+          </div>
+          <div class="bt-head-actions">
+            <div class="scale-toggle" role="group" aria-label="纵轴刻度">
+              <button type="button" class="chip active" id="scaleLinearBtn">线性刻度</button>
+              <button type="button" class="chip" id="scaleLogBtn">对数刻度 (Log)</button>
+            </div>
+            <button type="button" class="btn-sm" id="exportNavCsvBtn">↓ 导出回测净值 CSV</button>
+          </div>
+        </div>
+
+        <div class="backtest-layout">
+          <!-- 左侧量化参数面板 -->
+          <aside class="card params-card">
+            <div class="params-group-title">① 回测区间与资金</div>
+            <div class="params-row-2">
+              <div class="p-field">
+                <label for="qStartYear">起始年份</label>
+                <select id="qStartYear"></select>
+              </div>
+              <div class="p-field">
+                <label for="qEndYear">结束年份</label>
+                <select id="qEndYear"></select>
+              </div>
+            </div>
+            <div class="p-slider">
+              <div class="p-slider-head">
+                <label for="qInitCap">初始回测资金</label>
+                <span class="mono-val" id="qInitCapVal">100 万元</span>
+              </div>
+              <input type="range" id="qInitCap" min="10" max="500" step="10" value="100" />
+            </div>
+
+            <div class="params-group-title">② 横截面因子配比（自动归一化）</div>
+            <div class="p-slider">
+              <div class="p-slider-head">
+                <label for="qWVal">低估蓝筹价值因子</label>
+                <span class="mono-val" id="qWValText">40%</span>
+              </div>
+              <input type="range" id="qWVal" min="0" max="100" step="5" value="40" />
+            </div>
+            <div class="p-slider">
+              <div class="p-slider-head">
+                <label for="qWDiv">高股息红利因子</label>
+                <span class="mono-val" id="qWDivText">40%</span>
+              </div>
+              <input type="range" id="qWDiv" min="0" max="100" step="5" value="40" />
+            </div>
+            <div class="p-slider">
+              <div class="p-slider-head">
+                <label for="qWQua">核心白马龙头因子</label>
+                <span class="mono-val" id="qWQuaText">20%</span>
+              </div>
+              <input type="range" id="qWQua" min="0" max="100" step="5" value="20" />
+            </div>
+
+            <div class="params-group-title">③ 四大风向标动态择时与仓位</div>
+            <label class="p-check">
+              <input type="checkbox" id="qUseTiming" checked />
+              <span>开启四大风向标逆向仓位择时</span>
+            </label>
+            <div class="params-row-2" id="timingRangeWrap">
+              <div class="p-field">
+                <label for="qMinPos">顶部防守仓位 (%)</label>
+                <input type="number" id="qMinPos" min="0" max="100" step="5" value="25" />
+              </div>
+              <div class="p-field">
+                <label for="qMaxPos">底部进攻仓位 (%)</label>
+                <input type="number" id="qMaxPos" min="20" max="100" step="5" value="95" />
+              </div>
+            </div>
+
+            <div class="params-group-title">④ 交易纪律、摩擦成本与风控</div>
+            <div class="params-row-2">
+              <div class="p-field">
+                <label for="qRebalance">调仓频率（少交易）</label>
+                <select id="qRebalance">
+                  <option value="annual">按年调仓（极低换手）</option>
+                  <option value="semi">按半年调仓（低换手）</option>
+                  <option value="quarterly">按季度调仓（中换手）</option>
+                  <option value="monthly">高频月度换手（高摩擦）</option>
+                </select>
+              </div>
+              <div class="p-field">
+                <label for="qFeeBps">单边费率+滑点 (bps)</label>
+                <input type="number" id="qFeeBps" min="0" max="100" step="5" value="15" />
+              </div>
+            </div>
+
+            <div class="p-slider">
+              <div class="p-slider-head">
+                <label for="qLeverage">组合杠杆倍数（严守 1.0x）</label>
+                <span class="mono-val" id="qLeverageVal">1.0x（零杠杆）</span>
+              </div>
+              <input type="range" id="qLeverage" min="1" max="2.5" step="0.25" value="1" />
+            </div>
+
+            <label class="p-check">
+              <input type="checkbox" id="qReinvestDiv" checked />
+              <span>开启现金分红再投资（DRIP 复利）</span>
+            </label>
+            <label class="p-check">
+              <input type="checkbox" id="qExcludeBlack5" checked />
+              <span>严格剔除“黑五类”高估绩差池</span>
+            </label>
+          </aside>
+
+          <!-- 右侧核心绩效看板 + 净值/回撤/仓位图 -->
+          <div class="results-column">
+            <!-- 绩效指标矩阵 -->
+            <div class="kpi-grid-8" id="quantKpiGrid"></div>
+
+            <!-- 杠杆爆仓 / 策略诊断横幅 -->
+            <div class="quant-diag-banner" id="quantDiagBanner"></div>
+
+            <!-- 净值曲线主图 -->
+            <div class="card quant-chart-card">
+              <div class="chart-toolbar">
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="dot" style="background:var(--accent-red)"></i>李氏量化策略</span>
+                  <span class="legend-item"><i class="dot" style="background:#4e545e"></i>A股基准指数</span>
+                  <span class="legend-item"><i class="dot" style="background:var(--accent-green)"></i>“黑五类”反面组合</span>
+                </div>
+                <span class="chart-unit" id="navChartSubtitle">归一化初始净值 = 1.00</span>
+              </div>
+              <div class="svg-wrapper" id="equitySvgContainer"></div>
+            </div>
+
+            <!-- 水下回撤 + 四大风向标动态仓位双联图 -->
+            <div class="card quant-chart-card">
+              <div class="chart-toolbar">
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="dot" style="background:var(--accent-green)"></i>策略水下回撤 (%)</span>
+                  <span class="legend-item"><i class="dot" style="background:#9ca3af"></i>基准水下回撤 (%)</span>
+                  <span class="legend-item"><i class="dot" style="background:var(--accent-gold)"></i>四大风向标目标仓位 (%)</span>
+                </div>
+                <span class="chart-unit">回撤控制与逆向仓位轨迹</span>
+              </div>
+              <div class="svg-wrapper" id="drawdownSvgContainer"></div>
+            </div>
+          </div>
+        </div>
+        <!-- 已保存量化方案快照对比库（服务端持久化） -->
+        <div class="card snapshot-card" id="snapshotLibraryCard" style="margin-top:20px;">
+          <div class="card-header-inline">
+            <h3>📚 服务端量化回测快照库（跨参数策略横向对比）</h3>
+            <span class="micro-badge badge-gold" id="snapshotCountBadge">0 个已存方案</span>
+          </div>
+          <div id="snapshotListBox" class="snapshot-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 02：真实本地历史 K 线 CSV 实盘量化回测工作台 -->
+    <section class="section section-alt" id="csv-kline-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">02 / 真实行情 CSV 实盘量化回测引擎</span>
+            <h2 class="section-title">导入任意股票 / ETF 历史 K 线 CSV · 毫秒级策略实测</h2>
+            <p class="section-desc">
+              支持拖入或粘贴从东方财富、同花顺、Yahoo Finance 或 Tushare 导出的真实历史行情 CSV（仅需包含<strong>日期、收盘价</strong>两列，自动兼容 UTF-8 与 GBK 编码），即刻对比<strong>李氏逆向均线择时</strong>、<strong>双均线趋势</strong>与<strong>买入持有</strong>的真实净值与回撤！
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-sm" id="loadSampleKlineBtn">▶ 载入沪深300高股息仿真日线试跑</button>
+            <button type="button" class="btn-sm" id="downloadKlineTplBtn">↓ 下载标准 K 线 CSV 模板</button>
+          </div>
+        </div>
+
+        <div class="kline-grid">
+          <div class="card kline-ctrl-card">
+            <div class="kline-dropzone" id="klineDropzone" tabindex="0" role="button">
+              <input type="file" id="klineFileInput" accept=".csv,.txt" hidden />
+              <strong>📄 点击或拖拽历史 K 线 CSV 到此处</strong>
+              <span>自动识别表头：日期/Date、收盘/Close（兼容逗号与 Tab）</span>
+            </div>
+
+            <div class="p-field" style="margin-top:10px;">
+              <label for="klineStrategySel">实盘量化择时模型</label>
+              <select id="klineStrategySel">
+                <option value="contrarian">李氏逆向偏离定投（低于长均线分批加仓 · 极端高估降仓）</option>
+                <option value="ma_cross">双均线稳健趋势（短均线上穿长均线持有 · 下穿切国债）</option>
+                <option value="dip_buy">深蹲抄底策略（距高点回撤超15%加仓 · 严守零杠杆）</option>
+              </select>
+            </div>
+
+            <div class="params-row-2" style="margin-top:10px;">
+              <div class="p-field">
+                <label for="klineFastMa">短周期均线 (日)</label>
+                <input type="number" id="klineFastMa" min="5" max="60" value="20" />
+              </div>
+              <div class="p-field">
+                <label for="klineSlowMa">长周期均线 (日)</label>
+                <input type="number" id="klineSlowMa" min="30" max="250" value="90" />
+              </div>
+            </div>
+
+            <div class="p-field" style="margin-top:10px;">
+              <label for="klinePasteInput">或直接粘贴「日期,收盘价」文本：</label>
+              <textarea id="klinePasteInput" rows="3" placeholder="日期,收盘价&#10;2023-01-03,3880.5&#10;2023-01-04,3892.1"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary btn-xs" id="runPasteKlineBtn" style="margin-top:8px;width:100%;">⚡ 解析并立即执行实盘回测</button>
+          </div>
+
+          <div class="card kline-output-card">
+            <div class="kline-kpis" id="klineKpiGrid"></div>
+            <div class="svg-wrapper" id="klineChartContainer"></div>
+            <div class="quant-diag-banner" id="klineSummaryBanner" style="font-size:12.5px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 03：逐年收益柱状对比 & 年度绩效明细表 -->
+    <section class="section" id="annual-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">02 / 年度收益归因与周期检验</span>
+            <h2 class="section-title">历年收益率对比与超额 Alpha 明细表</h2>
+            <p class="section-desc">
+              逐年检视李氏量化策略在疯牛（2007/2015）、深熊（2008/2018/2022）以及新“国九条”红利周期（2023—2024）中相对基准的超额表现与胜率分布。
+            </p>
+          </div>
+        </div>
+
+        <div class="annual-grid">
+          <div class="card">
+            <div class="card-header-inline">
+              <h3>逐年收益率对比图（策略 vs 基准）</h3>
+              <span class="micro-badge">单位：%</span>
+            </div>
+            <div class="svg-wrapper" id="annualChartContainer"></div>
+          </div>
+
+          <div class="card annual-table-card">
+            <div class="card-header-inline">
+              <h3>年度绩效与平均仓位明细</h3>
+              <span class="micro-badge badge-gold" id="annualWinBadge">年度跑赢率</span>
+            </div>
+            <div class="annual-table-scroll">
+              <table class="quant-table">
+                <thead>
+                  <tr>
+                    <th>年份</th>
+                    <th>李氏策略</th>
+                    <th>基准指数</th>
+                    <th>超额Alpha</th>
+                    <th>黑五类</th>
+                    <th>平均仓位</th>
+                  </tr>
+                </thead>
+                <tbody id="annualTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 03：蒙特卡洛未来 10 年压力测试（500 路径） -->
+    <section class="section" id="montecarlo-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">03 / 随机过程压力测试</span>
+            <h2 class="section-title">蒙特卡洛未来 10 年 500 路径置信区间模拟</h2>
+            <p class="section-desc">
+              基于你当前回测策略的历史年化收益与波动率特征（含黑天鹅尾部肥尾冲击），执行 <strong>500 条独立随机漫步路径</strong>，直观检验不同杠杆倍数下 10 年后的 P10/P50/P90 财富分布与永久亏损/爆仓概率。
+            </p>
+          </div>
+          <div class="mc-actions">
+            <button type="button" class="btn btn-primary" id="runMonteCarloBtn">↻ 重新运行 500 路径模拟</button>
+          </div>
+        </div>
+
+        <div class="mc-grid">
+          <div class="card">
+            <div class="chart-toolbar">
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot" style="background:var(--accent-red)"></i>P50 中位数预期路径</span>
+                <span class="legend-item"><i class="dot" style="background:rgba(184,41,47,0.35)"></i>P25—P75 核心区间</span>
+                <span class="legend-item"><i class="dot" style="background:rgba(169,124,36,0.28)"></i>P10—P90 尾部区间</span>
+              </div>
+              <span class="chart-unit">未来 10 年资产净值预测（万元）</span>
+            </div>
+            <div class="svg-wrapper" id="mcChartContainer"></div>
+          </div>
+
+          <div class="card mc-stats-card" id="mcStatsCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 04：可执行 Python 量化策略代码生成器 -->
+    <section class="section section-alt" id="code-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">04 / 量化代码实时编译与导出</span>
+            <h2 class="section-title">一键生成可执行 Python 量化策略脚本</h2>
+            <p class="section-desc">
+              下方代码<strong>实时同步你上面调好的所有量化参数</strong>（因子权重、PE/股息率阈值、四大风向标仓位上下限、再平衡周期、黑五类过滤条件与零杠杆限制），可直接复制到聚宽（JoinQuant）/ 掘金 / QMT 或本地 Python Backtrader 环境做实盘研究。
+            </p>
+          </div>
+          <div class="code-actions">
+            <div class="scale-toggle" role="tablist">
+              <button type="button" class="chip active" data-codetab="joinquant">聚宽 JoinQuant</button>
+              <button type="button" class="chip" data-codetab="qmt">迅投 QMT / Backtrader</button>
+              <button type="button" class="chip" data-codetab="pandas">本地 Python / Pandas</button>
+            </div>
+            <button type="button" class="btn-sm" id="copyCodeBtn">📋 复制代码</button>
+            <button type="button" class="btn-sm" id="downloadPyBtn">↓ 下载 .py 文件</button>
+          </div>
+        </div>
+
+        <div class="card code-card">
+          <pre class="code-viewer"><code id="quantCodeOutput"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">李氏价值量化研究与回测平台 ·《李大霄投资战略（第三版）》</div>
+        <p class="footer-note">
+          集思想图谱、多因子选股、本地 CSV 排雷与多周期量化回测于一体。全部计算均在浏览器本地毫秒级完成，无数据上传。
+        </p>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>量化回测免责声明：</strong>历史周期因子回测序列与蒙特卡洛模拟均为教学研究与纪律验证用途，历史回测收益不代表未来实盘表现。生成的 Python 策略代码在用于任何实盘前请结合真实行情接口做充分样本外检验。投资有风险，切忌盲目加杠杆。
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dynamic-client.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/quant-data.js"></script>
+  <script src="js/quant.js"></script>
+</body>
+</html>

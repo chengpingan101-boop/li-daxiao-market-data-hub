@@ -1,0 +1,565 @@
+/* =========================================================
+   李氏价值量化研究与回测平台 · 专业量化看板样式
+   延续纸墨金石风格 + 机构级数据密度
+   ========================================================= */
+
+.nav-pill-link {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+}
+
+.quant-hero {
+  padding: 36px 0 32px;
+  border-bottom: 1px solid var(--border-hair);
+}
+
+.quant-hero-top {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 26px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.quant-title {
+  font-size: clamp(27px, 3.5vw, 40px);
+  margin: 10px 0 12px;
+}
+
+.quant-lead {
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.quant-formula-box {
+  background: #1b1e23;
+  color: #e9e4d9;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  border: 1px solid #30353e;
+  box-shadow: var(--shadow-card);
+}
+
+.formula-title {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: #f4d38c;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.formula-code {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formula-code code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #e4e7ec;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 5px 8px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.quant-presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.q-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.q-preset-btn span {
+  font-size: 10.5px;
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.q-preset-btn strong {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.q-preset-btn:hover {
+  border-color: var(--accent-red);
+}
+
+.q-preset-btn.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
+
+.q-preset-btn.active span { color: #f4d38c; }
+.q-preset-btn.active strong { color: #fff; }
+
+.quant-preset-desc {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-hair);
+  border-left: 3px solid var(--accent-red);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+/* ================= Section 01: Backtest Workbench ================= */
+.bt-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scale-toggle {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.backtest-layout {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.params-card {
+  position: sticky;
+  top: 78px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.params-group-title {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  padding-bottom: 5px;
+  margin-top: 6px;
+  border-bottom: 1px solid var(--border-hair);
+}
+
+.params-group-title:first-child {
+  margin-top: 0;
+}
+
+.params-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.p-field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 3px;
+}
+
+.p-field select,
+.p-field input[type="number"] {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--ink-primary);
+}
+
+.p-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.p-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.p-check input {
+  accent-color: var(--accent-red);
+  width: 15px;
+  height: 15px;
+}
+
+.results-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 8 格量化核心绩效矩阵 */
+.kpi-grid-8 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.q-kpi {
+  background: var(--bg-card);
+  border: 1px solid var(--border-hair);
+  border-radius: 12px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.q-kpi-label {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  display: block;
+}
+
+.q-kpi-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  margin: 4px 0 2px;
+  color: var(--ink-primary);
+}
+
+.q-kpi-sub {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+}
+
+.quant-diag-banner {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: var(--accent-red-soft);
+  border: 1px solid rgba(184, 41, 47, 0.22);
+  color: var(--ink-primary);
+}
+
+.quant-diag-banner.danger {
+  background: #1e6b52;
+  border-color: #1e6b52;
+  color: #fff;
+}
+
+.quant-chart-card {
+  padding: 18px 20px;
+}
+
+/* ================= Section 02: Annual ================= */
+.annual-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.annual-table-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.quant-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+}
+
+.quant-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-muted);
+  padding: 8px 9px;
+  text-align: right;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.quant-table th:first-child,
+.quant-table td:first-child {
+  text-align: left;
+}
+
+.quant-table td {
+  padding: 8px 9px;
+  text-align: right;
+  border-bottom: 1px solid var(--border-hair);
+}
+
+.val-pos { color: var(--accent-red); font-weight: 600; }
+.val-neg { color: var(--accent-green); font-weight: 600; }
+
+/* ================= Section 03: Monte Carlo ================= */
+.mc-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.mc-stats-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mc-metric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mc-metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hair);
+  font-size: 13px;
+}
+
+.mc-metric-row strong {
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+/* ================= Section 04: Python Code ================= */
+.code-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.code-card {
+  padding: 0;
+  overflow: hidden;
+  background: #171a1f;
+  border-color: #2d323b;
+}
+
+.code-viewer {
+  margin: 0;
+  padding: 20px 22px;
+  overflow-x: auto;
+  max-height: 520px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #e6e2d8;
+}
+
+/* ================= 全站实时联动信号中枢 & 快照库 & CSV K线回测 ================= */
+.live-quant-hub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.lqh-card {
+  padding: 15px 18px;
+  border-top: 3px solid var(--accent-gold);
+}
+
+.lqh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.lqh-tag {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.lqh-body {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+}
+
+.lqh-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.lqh-pill {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hair);
+  color: var(--ink-primary);
+}
+
+.snapshot-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.snap-item {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hair);
+  border-left: 3px solid var(--accent-red);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.snap-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.snap-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.kline-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.kline-dropzone {
+  border: 2px dashed var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-paper);
+  padding: 18px 14px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  transition: var(--transition);
+}
+
+.kline-dropzone:hover,
+.kline-dropzone.drag-over {
+  border-color: var(--accent-red);
+  background: var(--accent-red-soft);
+}
+
+.kline-ctrl-card textarea {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+}
+
+.kline-output-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kline-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn-mini {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-mini:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+@media (max-width: 1080px) {
+  .live-quant-hub-grid,
+  .kline-grid {
+    grid-template-columns: 1fr;
+  }
+  .kline-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1080px) {
+  .quant-hero-top,
+  .backtest-layout,
+  .annual-grid,
+  .mc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .params-card {
+    position: static;
+  }
+
+  .kpi-grid-8 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .kpi-grid-8 {
+    grid-template-columns: 1fr;
+  }
+}

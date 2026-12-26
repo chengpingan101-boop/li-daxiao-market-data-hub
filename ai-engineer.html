@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 接口工程师 · Reverse API Engineer 发现中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/hub.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="data-hub.html" class="brand">
+        <span class="brand-seal">工程</span>
+        <div class="brand-text">
+          <span class="brand-title">AI 接口工程师 · 自动发现中心</span>
+          <span class="brand-sub">Reverse API Engineer · 白名单审计 · 人工审核上线</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="data-hub.html" class="hub-nav-pill">📊 11类数据中心</a>
+        <a href="api-manager.html" class="hub-nav-pill">🔌 API 管理</a>
+        <a href="ai-analysis.html" class="hub-nav-pill">🧠 AI 分析中心</a>
+        <a href="industry-chain.html" class="hub-nav-pill">🔗 产业链追踪</a>
+        <a href="ai-engineer.html" class="active">🤖 接口发现</a>
+        <a href="news.html" class="hub-nav-pill">实时大盘 (8080)</a>
+        <a href="index.html" class="hub-nav-pill">首页</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hub-hero">
+      <div class="container hub-hero-row">
+        <div>
+          <span class="edition-badge">Reverse API Engineer 集成 · 禁止未经审核自动执行</span>
+          <h1 class="hub-title">公开 API 自动发现、文档整理与人工审核工作台</h1>
+          <p class="hub-lead">
+            集成 <strong>github.com/kalil0321/reverse-api-engineer</strong> 与 Antigravity CLI (<code>sdk: "agy"</code>) 工程工作流。仅接受<strong>域名白名单</strong>内的公开网站或授权请求，自动脱敏 Cookie/Token，生成审阅态 Python / JS / TS 客户端，必须经过<strong>实测通过 + 人工审批</strong>后方可上线为正式数据源。
+          </p>
+        </div>
+        <div class="hub-status-pill">
+          <span class="hub-dot" id="hubConnDot"></span>
+          <span id="hubConnText">正在检测 8090 数据中枢...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="hubOfflineAlert" class="hub-alert-box" hidden>
+          <strong>⚠ 数据中枢后端 (127.0.0.1:8090) 未启动：</strong>请双击项目根目录 <code>启动数据中枢.bat</code> 启动独立数据中枢后刷新本页。
+        </div>
+
+        <!-- Reverse API Engineer 本机真实环境检测卡（绝不伪造） -->
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header-inline">
+            <h3>1. Reverse API Engineer &amp; Antigravity CLI 本机环境实检</h3>
+            <span class="micro-badge badge-gold">真实检测 · 绝不伪造</span>
+          </div>
+          <p style="font-size:13px;color:var(--ink-secondary);" id="raeEnvNote">正在检测本机运行环境...</p>
+          <div class="hub-env-grid" id="raeEnvGrid"></div>
+        </div>
+
+        <div class="hub-2col">
+          <!-- 左侧：新建接口发现任务 -->
+          <div class="card">
+            <div class="card-header-inline">
+              <h3>2. 创建接口自动发现任务</h3>
+              <span class="micro-badge">SSRF + 白名单强制拦截</span>
+            </div>
+            <form class="hub-form" id="discoveryForm">
+              <div class="hub-field">
+                <label for="discUrl">公开或已授权目标网站 URL（需在白名单内）</label>
+                <input type="url" id="discUrl" required placeholder="例如：https://www.gov.cn/zhengce/zuixin/" value="https://www.gov.cn/zhengce/zuixin/" />
+              </div>
+              <div class="hub-field">
+                <label for="discDataType">目标获取数据类型</label>
+                <input type="text" id="discDataType" required placeholder="例如：国务院最新宏观经济政策列表" value="国务院最新宏观经济政策列表" />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="hub-field">
+                  <label for="discCategory">归属数据分类</label>
+                  <select id="discCategory">
+                    <option value="policy">C. 官方政策</option>
+                    <option value="market">A. 股市行情</option>
+                    <option value="news">B. 财经新闻</option>
+                    <option value="announcement">D. 上市公司公告</option>
+                    <option value="industry">E. 重点行业</option>
+                  </select>
+                </div>
+                <div class="hub-field">
+                  <label for="discLang">生成客户端语言（仅审阅态）</label>
+                  <select id="discLang">
+                    <option value="python">Python (httpx)</option>
+                    <option value="typescript">TypeScript (fetch)</option>
+                    <option value="javascript">JavaScript (fetch)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="submitDiscBtn">⚡ 提交异步接口分析任务</button>
+              <div id="discFormMsg" style="font-size:12.5px;"></div>
+            </form>
+
+            <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--border-hair);">
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">历史发现任务队列（点击查看详情与审核）</div>
+              <div id="taskListBox" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;"></div>
+            </div>
+          </div>
+
+          <!-- 右侧：任务执行日志、接口识别、客户端代码审阅、测试与人工审批 -->
+          <div class="card" id="taskDetailCard">
+            <div style="text-align:center;color:var(--ink-muted);padding:42px 16px;">
+              在左侧提交或选择一个接口发现任务，此处将展示：<br />
+              <strong>执行日志 · 识别端点与格式 · 敏感凭证脱敏 · 待审阅客户端代码 · 在线实测 · 人工审核上线</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/dynamic-client.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/hub-common.js"></script>
+  <script src="js/ai-engineer.js"></script>
+</body>
+</html>

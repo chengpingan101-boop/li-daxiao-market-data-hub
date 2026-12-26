@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能产业链追踪系统 · 六大重点产业证据档案 · 李氏智能市场数据中枢</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/hub.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="industry-chain.html" class="brand">
+        <span class="brand-seal">产业</span>
+        <div class="brand-text">
+          <span class="brand-title">智能产业链追踪系统</span>
+          <span class="brand-sub">六大重点产业档案 · 公开订单证据强核验 · 禁止概念推测</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="data-hub.html" class="hub-nav-pill">📊 11类数据中心</a>
+        <a href="api-manager.html" class="hub-nav-pill">🔌 API 管理</a>
+        <a href="ai-analysis.html" class="hub-nav-pill">🧠 AI 分析中心</a>
+        <a href="industry-chain.html" class="active">🔗 产业链追踪</a>
+        <a href="ai-engineer.html" class="hub-nav-pill">🤖 接口发现</a>
+        <a href="news.html" class="hub-nav-pill">实时大盘 (8080)</a>
+        <a href="index.html" class="hub-nav-pill">首页</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hub-hero">
+    <div class="container hub-hero-row">
+      <div>
+        <span class="section-num">SMART INDUSTRY CHAIN TRACKER · EVIDENCE-ONLY ORDER POLICY</span>
+        <h1 class="hub-title">六大重点产业独立研究档案与公开订单证据台</h1>
+        <p class="hub-lead">
+          深度追踪<strong>人工智能、半导体、机器人、卫星互联网、光通信、新能源</strong>六大产业链。系统强制执行「<strong>仅当检索到或录入带公开出处链接的 A/B 级法定公告/合同证据时，才允许标记为有订单；严禁凭概念关联推测订单</strong>」。
+        </p>
+      </div>
+      <div class="hub-status-pill">
+        <span class="hub-dot" id="hubConnDot"></span>
+        <span id="hubConnText">连接中...</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="hub-alert-box" id="hubOfflineAlert" hidden>
+        <strong>数据中枢 (127.0.0.1:8090) 当前未运行。</strong> 请双击项目根目录 <code>启动数据中枢.bat</code> 启动 FastAPI 服务。
+      </div>
+
+      <div class="chain-tabs" id="chainTabsBar"></div>
+
+      <div id="chainDetailContainer">加载中...</div>
+    </div>
+  </main>
+
+  <script src="js/hub-common.js"></script>
+  <script src="js/industry-chain.js"></script>
+</body>
+</html>

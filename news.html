@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李氏每日大盘实时消息分析台 ·《李大霄投资战略（第三版）》</title>
+  <meta name="description" content="实时拉取A股/港股大盘行情与7x24财经快讯，结合《李大霄投资战略（第三版）》四大风向标与逆向情绪引擎，自动完成每日大盘消息解读、黑五类/杠杆排雷预警及晨报收评生成。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/news.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-seal">快讯</span>
+        <div class="brand-text">
+          <span class="brand-title">每日大盘实时消息分析台</span>
+          <span class="brand-sub">实时行情 · 7×24快讯 · 李氏四大风向标解读</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="实时消息台导航">
+        <a href="#live-dashboard" class="active">今日大盘研判</a>
+        <a href="#news-stream">7×24 实时解读</a>
+        <a href="#custom-analyzer">粘贴消息解析</a>
+        <a href="global.html" style="background:var(--accent-red);color:#fff;font-weight:600;">🌍 全球大屏</a>
+        <a href="data-hub.html" class="nav-pill-link" style="border-color:var(--accent-red);color:var(--accent-red);font-weight:600;">🛰️ 数据中枢</a>
+        <a href="reader.html" class="nav-pill-link">📚 读书馆</a>
+        <a href="quant.html" class="nav-pill-link">量化回测</a>
+        <a href="screener.html" class="nav-pill-link">选股工作台</a>
+        <a href="index.html" class="nav-pill-link">思想图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 实时大盘行情条 + 在线刷新控制 -->
+    <section class="ticker-bar-section">
+      <div class="container">
+        <div class="live-status-row">
+          <div class="live-indicator">
+            <span class="pulse-dot" id="livePulseDot"></span>
+            <strong id="liveStatusText">正在连接实时大盘行情与 7×24 快讯源...</strong>
+            <span class="live-time" id="lastUpdateTime">--:--:--</span>
+          </div>
+          <div class="live-controls">
+            <label class="auto-refresh-label">
+              <span>自动刷新：</span>
+              <select id="refreshIntervalSel" aria-label="自动刷新频率">
+                <option value="30" selected>每 30 秒</option>
+                <option value="60">每 60 秒</option>
+                <option value="180">每 3 分钟</option>
+                <option value="0">手动刷新</option>
+              </select>
+            </label>
+            <button type="button" class="btn-sm" id="manualRefreshBtn">↻ 立即同步实时行情与快讯</button>
+          </div>
+        </div>
+
+        <div class="indices-grid" id="indicesGrid"></div>
+
+        <!-- 权威央媒三源连接状态条（人民日报 + 央视新闻 + 7×24快讯） -->
+        <div class="sources-status-bar">
+          <div class="source-pill" id="srcPeoplePill">
+            <span class="src-badge src-people">人民日报</span>
+            <span id="srcPeopleStatus">人民网财经 · 检测中...</span>
+            <a href="http://finance.people.com.cn/GB/70846/index.html" target="_blank" rel="noopener noreferrer" class="src-ext">官网 ↗</a>
+          </div>
+          <div class="source-pill" id="srcCctvPill">
+            <span class="src-badge src-cctv">央视新闻</span>
+            <span id="srcCctvStatus">央视网财经 · 检测中...</span>
+            <a href="https://jingji.cctv.com/" target="_blank" rel="noopener noreferrer" class="src-ext">官网 ↗</a>
+          </div>
+          <div class="source-pill" id="srcWirePill">
+            <span class="src-badge src-wire">7×24快讯</span>
+            <span id="srcWireStatus">市场快讯 · 检测中...</span>
+          </div>
+          <button type="button" class="btn-text bridge-tip-btn" id="toggleBridgeTipBtn">⚙ 内置央媒桥接控制台</button>
+        </div>
+
+        <div class="bridge-guide-box" id="bridgeGuideBox" hidden>
+          <div class="bridge-ctrl-head">
+            <div>
+              <strong>🛰️ 内置权威新闻实时桥接监控台（已与主动态网站合一）</strong>
+              <span class="bridge-ctrl-sub" id="bridgeModeLabel">检测服务端内置桥接状态中...</span>
+            </div>
+            <button type="button" class="btn-sm" id="forceBridgeCrawlBtn">⚡ 强制绕过缓存直抓央媒</button>
+          </div>
+          <div class="bridge-telemetry-grid" id="bridgeTelemetryGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 01：今日大盘四大风向标实时聚合仪表盘 + 自动每日简报 -->
+    <section class="section" id="live-dashboard">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">01 / 今日实时大盘四大风向标聚合</span>
+            <h1 class="section-title">以《李大霄投资战略（第三版）》实时透视今日大盘</h1>
+            <p class="section-desc">
+              系统自动抓取今日 7×24 实时财经快讯与主要指数点位，过滤情绪噪音，实时量化<strong>产业资本、估值红利、汇金政策、社保长钱</strong>四大风向标合力，并即时生成今日操作纪律简报。
+            </p>
+          </div>
+          <div class="brief-actions">
+            <button type="button" class="btn-sm" id="copyBriefBtn">📋 复制今日李氏简报</button>
+            <button type="button" class="btn-sm" id="downloadBriefBtn">↓ 导出今日研报 (.md)</button>
+          </div>
+        </div>
+
+        <div class="daily-dashboard-grid">
+          <!-- 左：综合情绪罗盘 + 四大风向标分项条 -->
+          <div class="card dashboard-compass-card">
+            <div class="compass-top-pair">
+              <div class="compass-svg-box">
+                <div class="sub-label">今日李氏大盘温度计</div>
+                <div id="dailyGaugeContainer"></div>
+              </div>
+              <div class="compass-counts" id="signalCountsBox"></div>
+            </div>
+
+            <div class="four-bars-wrap">
+              <div class="sub-label" style="margin-bottom:8px;">今日消息面 · 四大风向标实时得分</div>
+              <div id="dailyBaroBars" class="daily-baro-bars"></div>
+            </div>
+          </div>
+
+          <!-- 右：今日大盘战略定调 + 行动清单 -->
+          <div class="card daily-brief-card" id="dailyBriefCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 02：自定义粘贴大盘消息 / 财联社电报即时解析 -->
+    <section class="section section-alt" id="custom-analyzer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">02 / 任意大盘消息即时解析器</span>
+            <h2 class="section-title">粘贴今日突发新闻 / 财联社快讯 / 研报摘要 · 秒出李氏解读</h2>
+            <p class="section-desc">
+              看到任何盘中突发消息、政策全文或热搜股评，直接粘贴到下方（支持按换行符一次性批量粘贴多条消息），引擎立即按第三版框架拆解其背后的风向标属性与逆向信号，并实时并入今日大盘聚合研判。
+            </p>
+          </div>
+          <div class="sample-paste-btns">
+            <button type="button" class="btn-mini" id="sampleBullBtn">示例：汇金增持+央企回购</button>
+            <button type="button" class="btn-mini" id="sampleBearBtn">示例：连板妖股+大股东减持+两融暴增</button>
+          </div>
+        </div>
+
+        <div class="paste-analyzer-grid">
+          <div class="card paste-input-card">
+            <textarea id="customNewsInput" rows="4" placeholder="在此粘贴一条或多条大盘消息（每行一条即可批量解析），例如：&#10;央行宣布降准0.5个百分点，同时引导险资与社保基金加大高股息蓝筹配置力度&#10;某连板题材小盘股发布公告，控股股东计划高位减持3%股份且公司前三季度持续亏损"></textarea>
+            <div class="paste-footer-row">
+              <span class="paste-hint">解析结果会保存在你的本地浏览器今日记录中，可随时清空。</span>
+              <div class="paste-btn-group">
+                <button type="button" class="btn-text" id="clearCustomNewsBtn">清空手动解析记录</button>
+                <button type="button" class="btn btn-primary btn-xs" id="analyzeCustomBtn">⚡ 立即用李氏视角解析</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card instant-result-card" id="instantResultCard">
+            <div class="instant-placeholder">
+              在左侧粘贴任意今日大盘消息并点击解析，此处将立即给出：<br />
+              <strong>归属风向标 · 情绪逆向定调 · 黑五类/杠杆警报 · 第三版原书逻辑解读</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 03：7×24 实时财经快讯与逐条李氏解读流 -->
+    <section class="section" id="news-stream">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">03 / 7×24 实时大盘快讯流与逐条解读</span>
+            <h2 class="section-title">实时快讯雷达与「淡泊 / 勇气」自动标注</h2>
+            <p class="section-desc">
+              每一条快讯均已自动标注<strong>李氏战略信号</strong>（底部勇气 / 顶部淡泊 / 黑五类或杠杆警示 / 中性少交易）与匹配关键词，帮你滤除日常杂音，只抓真正影响大势的核心信号。
+            </p>
+          </div>
+          <div class="stream-search-box">
+            <input type="search" id="newsSearchInput" placeholder="搜索今日快讯：如 央行、汇金、分红、减持、ETF..." aria-label="搜索今日快讯" />
+          </div>
+        </div>
+
+        <!-- 分类过滤标签 -->
+        <div class="news-filter-bar" id="newsFilterBar">
+          <button type="button" class="chip active" data-nfilter="all">全部快讯</button>
+          <button type="button" class="chip" data-nfilter="ch_people">🏛️ 人民日报财经</button>
+          <button type="button" class="chip" data-nfilter="ch_cctv">📺 央视新闻财经</button>
+          <button type="button" class="chip" data-nfilter="bull_courage">🔴 底部勇气 · 价值利好</button>
+          <button type="button" class="chip" data-nfilter="warn_all">🟢 顶部淡泊 / 黑五类警示</button>
+          <button type="button" class="chip" data-nfilter="huijin">政策与国家队</button>
+          <button type="button" class="chip" data-nfilter="capital">产业资本增减持</button>
+          <button type="button" class="chip" data-nfilter="valuation">估值与高股息</button>
+          <button type="button" class="chip" data-nfilter="custom">📌 我的手动解析</button>
+        </div>
+
+        <div class="news-feed-list" id="newsFeedList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">李氏每日大盘实时消息分析台 ·《李大霄投资战略（第三版）》</div>
+        <p class="footer-note">
+          在线状态下通过浏览器直连公开行情与 7×24 快讯源实时更新；若处于离线或网络受限环境，将自动无缝切换为教学示范快讯流并支持手动粘贴任意新闻即时分析。
+        </p>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>免责声明：</strong>本站基于《李大霄投资战略（第三版）》规则词典对大盘公开资讯进行自动化语义归类与读书视角演示，不构成任何具体证券买卖建议。投资须独立判断，严禁加杠杆。
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dynamic-client.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/news-engine.js"></script>
+  <script src="js/news.js"></script>
+  <script src="js/news-hub-bridge.js"></script>
+</body>
+</html>

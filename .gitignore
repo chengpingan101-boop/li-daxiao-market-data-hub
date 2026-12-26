@@ -1,0 +1,14 @@
+# 严禁提交任何敏感配置、私钥、本地数据库与运行缓存
+server/config.json
+data_hub_backend/.env
+data_hub_backend/.venv/
+data_hub_backend/db/*.db
+data_hub_backend/db/*.db-wal
+data_hub_backend/db/*.db-shm
+data_hub_runtime/db/
+data_hub_runtime/bin/
+data_hub_runtime/*.log
+data_hub_runtime/public_url.txt
+__pycache__/
+*.pyc
+.pytest_cache/

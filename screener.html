@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李氏价值选股与排雷工作台 ·《李大霄投资战略（第三版）》</title>
+  <meta name="description" content="基于《李大霄投资战略（第三版）》构建的交互式选股与排雷工具：好股黄金象限筛选器、任意个股五维体检、“黑五类”一票否决排雷灯、股债收益差计算及余钱组合分红模拟。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/screener.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-seal">选股</span>
+        <div class="brand-text">
+          <span class="brand-title">李氏价值选股工作台</span>
+          <span class="brand-sub">依据《李大霄投资战略（第三版）》五维体系</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="选股工作台导航">
+        <a href="#screener-section" class="active">01 策略筛选器</a>
+        <a href="#evaluator-section">02 个股五维体检</a>
+        <a href="#portfolio-section">03 余钱分红组合</a>
+        <a href="global.html" style="background:var(--accent-red);color:#fff;font-weight:600;">🌍 全球大屏</a>
+        <a href="news.html" class="nav-back-pill">实时大盘</a>
+        <a href="reader.html" class="nav-back-pill">📚 读书馆</a>
+        <a href="quant.html" class="nav-back-pill">量化回测</a>
+        <a href="index.html" class="nav-back-pill">思想图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 顶部方法论摘要栏 + 十年期国债基准调节 -->
+    <section class="workbench-hero">
+      <div class="container">
+        <div class="workbench-hero-inner">
+          <div>
+            <span class="edition-badge">第三版实战工具 · 做好人 · 买好股 · 得好报</span>
+            <h1 class="workbench-title">好股筛选与<span class="accent-green">“黑五类”</span>排雷引擎</h1>
+            <p class="workbench-lead">
+              将书中的<strong>低估值安全边际、股债收益差、产业资本与国家队风向标、新“国九条”严监管排雷</strong>及<strong>余钱零杠杆纪律</strong>量化为可执行的五维评分模型。既可在示范池中按策略筛股，也可录入任意真实股票指标进行即刻排雷打分。
+            </p>
+          </div>
+
+          <div class="macro-anchor-card">
+            <div class="macro-anchor-head">
+              <span>宏观估值锚：十年期国债收益率</span>
+              <strong class="mono-val" id="bondYieldVal">2.00%</strong>
+            </div>
+            <input type="range" id="bondYieldSlider" min="1.2" max="4.0" step="0.1" value="2.0" aria-label="十年期国债收益率基准" />
+            <p class="macro-anchor-hint">
+              第三版核心标尺：当优质蓝筹<strong>股息率显著高于无风险国债收益率</strong>时，股债收益差扩大，安全边际凸显。调整此基准将实时联动所有股票的“股债性价比”评分。
+            </p>
+          </div>
+        </div>
+
+        <!-- 五维评分权重概览条 + 自定义权重调节面板 -->
+        <div class="weights-bar-header">
+          <div class="weights-strip" id="weightsStrip" aria-label="五维选股权重">
+            <div class="weight-pill"><strong id="wDispVal">30分</strong> 估值安全边际</div>
+            <div class="weight-pill"><strong id="wDispDiv">25分</strong> 分红与股债差</div>
+            <div class="weight-pill"><strong id="wDispCap">20分</strong> 产业与国家队</div>
+            <div class="weight-pill"><strong id="wDispQua">15分</strong> 企业质地价值</div>
+            <div class="weight-pill"><strong id="wDispCom">10分</strong> 排雷合规</div>
+            <div class="weight-pill pill-warn" id="wDispVeto"><strong>一票否决</strong> 黑五类红线已开启</div>
+          </div>
+          <button type="button" class="btn-sm weight-toggle-btn" id="toggleWeightPanelBtn" aria-expanded="false">⚙ 自定义评分权重</button>
+        </div>
+
+        <div class="weight-tuner-panel" id="weightTunerPanel" hidden>
+          <div class="weight-tuner-head">
+            <div>
+              <strong>自定义五维评分权重（自动归一化为 100 分制）</strong>
+              <span class="weight-tuner-sub">根据你的投资风格微调各维度占比，全站筛选排名、雷达图与组合评分将即时联动更新。</span>
+            </div>
+            <div class="weight-preset-btns">
+              <button type="button" class="btn-mini" data-wpreset="standard">第三版标准</button>
+              <button type="button" class="btn-mini" data-wpreset="dividend">极致红利收息</button>
+              <button type="button" class="btn-mini" data-wpreset="bottom">国家队抄底</button>
+              <button type="button" class="btn-mini" data-wpreset="quality">核心白马龙头</button>
+            </div>
+          </div>
+
+          <div class="weight-sliders-grid">
+            <div class="weight-slider-item">
+              <div class="filter-item-head">
+                <label for="wSliderVal">估值安全边际（PE/PB）</label>
+                <span class="mono-val" id="wSliderValText">30分</span>
+              </div>
+              <input type="range" id="wSliderVal" min="0" max="60" step="1" value="30" />
+            </div>
+            <div class="weight-slider-item">
+              <div class="filter-item-head">
+                <label for="wSliderDiv">分红与股债收益差</label>
+                <span class="mono-val" id="wSliderDivText">25分</span>
+              </div>
+              <input type="range" id="wSliderDiv" min="0" max="60" step="1" value="25" />
+            </div>
+            <div class="weight-slider-item">
+              <div class="filter-item-head">
+                <label for="wSliderCap">产业资本与国家队</label>
+                <span class="mono-val" id="wSliderCapText">20分</span>
+              </div>
+              <input type="range" id="wSliderCap" min="0" max="60" step="1" value="20" />
+            </div>
+            <div class="weight-slider-item">
+              <div class="filter-item-head">
+                <label for="wSliderQua">企业质地与社会价值</label>
+                <span class="mono-val" id="wSliderQuaText">15分</span>
+              </div>
+              <input type="range" id="wSliderQua" min="0" max="60" step="1" value="15" />
+            </div>
+            <div class="weight-slider-item">
+              <div class="filter-item-head">
+                <label for="wSliderCom">新国九条排雷合规</label>
+                <span class="mono-val" id="wSliderComText">10分</span>
+              </div>
+              <input type="range" id="wSliderCom" min="0" max="60" step="1" value="10" />
+            </div>
+          </div>
+
+          <div class="weight-tuner-footer">
+            <label class="inline-check">
+              <input type="checkbox" id="wVetoToggle" checked />
+              <span>启用<strong>“黑五类”一票否决红线</strong>（触及 ≥2 项雷区或亏损/ST 直接降为 D 级警示）</span>
+            </label>
+            <button type="button" class="btn-text" id="resetWeightsBtn">恢复默认权重 (30/25/20/15/10)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 01：多因子策略筛选器 + 好股黄金象限图 -->
+    <section class="section" id="screener-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">01 / 多因子策略筛选与黄金象限图</span>
+            <h2 class="section-title">按李氏战略一键筛出「好股票」</h2>
+            <p class="section-desc">
+              先选择书中的经典策略模板，或手动拖动 PE、PB、股息率与排雷开关。左侧散点图实时呈现<strong>「低PE + 高股息」好股黄金区</strong>与<strong>「高PE + 低分红」黑五类高危区</strong>的鲜明分化（点击任意圆点或表格行可载入下方体检仪深度诊断）。
+            </p>
+          </div>
+        </div>
+
+        <!-- 一键策略预设按钮 + 批量导入操作栏 -->
+        <div class="strategy-bar" id="strategyPresets"></div>
+        <div class="strategy-desc-bar" id="strategyDescBar"></div>
+
+        <!-- 本地 CSV 批量导入股票财务数据面板 -->
+        <div class="card csv-import-card" id="csvImportCard">
+          <div class="csv-import-header">
+            <div>
+              <h3>📥 本地 CSV 批量导入股票财务数据</h3>
+              <p class="csv-sub">支持拖拽或上传从 Excel / 同花顺 / 东方财富导出的 CSV 文件（自动识别 UTF-8 与中文 GBK 编码），或直接粘贴表格文本，秒级批量完成李氏五维打分与“黑五类”排雷。</p>
+            </div>
+            <div class="csv-header-actions">
+              <button type="button" class="btn-sm" id="downloadTemplateBtn">↓ 下载标准 CSV 模板</button>
+              <button type="button" class="btn-sm" id="toggleCsvPanelBtn" aria-expanded="false">展开批量导入</button>
+            </div>
+          </div>
+
+          <div class="csv-import-body" id="csvImportBody" hidden>
+            <div class="csv-drop-grid">
+              <div class="csv-dropzone" id="csvDropzone" tabindex="0" role="button" aria-label="点击或拖拽 CSV 文件到此处">
+                <input type="file" id="csvFileInput" accept=".csv,.txt,text/csv" hidden />
+                <div class="drop-icon">📄</div>
+                <strong>点击选择 CSV 文件，或直接拖拽到此处</strong>
+                <span>自动兼容表头：名称、代码、市场(A/HK)、行业、PE、PB、股息率(%)、分红年数、现金流、股东动向等</span>
+              </div>
+
+              <div class="csv-paste-box">
+                <label for="csvPasteInput">或直接粘贴 CSV / 制表符分隔数据（可直接从 Excel 复制粘贴）：</label>
+                <textarea id="csvPasteInput" rows="4" placeholder="代码,名称,市场,行业,PE,PB,股息率,分红年数,现金流,股东动向,企业类型,国家队&#10;601398,示例银行A,A,银行金融,5.8,0.65,5.3,15,稳健,增持,央国企,是"></textarea>
+                <div class="csv-paste-actions">
+                  <button type="button" class="btn btn-primary btn-xs" id="parsePasteBtn">解析并批量导入</button>
+                  <button type="button" class="btn-text" id="fillSampleCsvBtn">填入示例文本试跑</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="csv-status-bar" id="csvStatusBar" hidden></div>
+          </div>
+        </div>
+
+        <!-- 筛选器控制条 -->
+        <div class="card filter-panel">
+          <div class="filter-controls-grid">
+            <div class="filter-item">
+              <div class="filter-item-head">
+                <label for="filterMaxPe">最大市盈率 PE</label>
+                <span class="mono-val" id="filterMaxPeVal">≤ 160x</span>
+              </div>
+              <input type="range" id="filterMaxPe" min="6" max="160" step="2" value="160" />
+            </div>
+
+            <div class="filter-item">
+              <div class="filter-item-head">
+                <label for="filterMaxPb">最大市净率 PB</label>
+                <span class="mono-val" id="filterMaxPbVal">≤ 15.0x</span>
+              </div>
+              <input type="range" id="filterMaxPb" min="0.8" max="15" step="0.2" value="15" />
+            </div>
+
+            <div class="filter-item">
+              <div class="filter-item-head">
+                <label for="filterMinDiv">最低股息率</label>
+                <span class="mono-val" id="filterMinDivVal">≥ 0.0%</span>
+              </div>
+              <input type="range" id="filterMinDiv" min="0" max="7" step="0.2" value="0" />
+            </div>
+
+            <div class="filter-item">
+              <div class="filter-item-head">
+                <label for="filterMarket">市场与排序</label>
+              </div>
+              <div class="inline-selects">
+                <select id="filterMarket" aria-label="市场筛选">
+                  <option value="all">全部市场 (A+H)</option>
+                  <option value="A">仅看 A股主板/深市</option>
+                  <option value="HK">仅看 港股通折价</option>
+                </select>
+                <select id="filterSort" aria-label="排序方式">
+                  <option value="score">按李氏总分 ↓</option>
+                  <option value="div">按股息率 ↓</option>
+                  <option value="pe">按市盈率 PE ↑</option>
+                  <option value="spread">按股债收益差 ↓</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-toggles-row">
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterExcludeBlack5" />
+              <span>🛡️ 自动剔除“黑五类”触雷股</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="filterSmartMoney" />
+              <span>🏛️ 仅看汇金/社保/产业资本加持</span>
+            </label>
+            <label class="toggle-chip" id="onlyCustomWrap" style="display:none;">
+              <input type="checkbox" id="filterOnlyCustom" />
+              <span id="onlyCustomLabel">📂 仅看本地导入/自录标的</span>
+            </label>
+            <div class="filter-search-wrap">
+              <input type="search" id="filterSearch" placeholder="搜索标的或行业：如 银行、央企、港股、题材..." aria-label="搜索标的" />
+            </div>
+            <span class="match-count" id="matchCount">共匹配 18 只标的</span>
+          </div>
+        </div>
+
+        <!-- 象限散点图 + 筛选结果列表 -->
+        <div class="screener-main-grid">
+          <div class="card quadrant-card">
+            <div class="card-header-inline">
+              <h3>估值 PE × 股息率「好股黄金象限图」</h3>
+              <span class="micro-badge">点击圆点载入详诊</span>
+            </div>
+            <div class="svg-wrapper" id="quadrantChartContainer"></div>
+            <div class="quadrant-legend">
+              <span><i class="dot dot-s"></i>S/A级 好股票（低估高息）</span>
+              <span><i class="dot dot-b"></i>B级 观察区</span>
+              <span><i class="dot dot-d"></i>C/D级 高估或黑五类禁区</span>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div class="card-header-inline">
+              <h3>筛选结果清单（示范样本 + 本地导入/自录）</h3>
+              <div style="display:flex;gap:12px;align-items:center;">
+                <button type="button" class="btn-text" id="clearCustomStocksBtn" style="display:none;color:var(--accent-green);">清空导入/自录</button>
+                <a href="#evaluator-section" class="btn-text">+ 单只录入</a>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="stock-table" id="stockTable">
+                <thead>
+                  <tr>
+                    <th>标的 / 行业</th>
+                    <th>PE / PB</th>
+                    <th>股息率 / 股债差</th>
+                    <th>黑五类排雷</th>
+                    <th>李氏评分</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="stockTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 02：任意个股「李氏五维体检 & 排雷」打分器 -->
+    <section class="section section-alt" id="evaluator-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">02 / 自定义个股实时评测器</span>
+            <h2 class="section-title">录入任意股票财务数据 · 30秒五维体检与排雷</h2>
+            <p class="section-desc">
+              打开任意行情软件查出你想买的股票的 <strong>PE、PB、股息率、分红年数与股东增减持</strong> 填入下方，系统立即依据《李大霄投资战略（第三版）》生成综合评级、五维雷达图、回本年限测算与黑五类红灯警报，并可保存进上方自选对比池。
+            </p>
+          </div>
+          <div class="eval-preset-group" id="evalPresets"></div>
+        </div>
+
+        <div class="evaluator-grid">
+          <!-- 左侧表单输入 -->
+          <div class="card eval-form-card">
+            <div class="form-section-label">① 基本信息与估值锚（30分）</div>
+            <div class="form-row-3">
+              <div class="field">
+                <label for="evName">股票名称</label>
+                <input type="text" id="evName" value="国有大型商业银行（示范）" />
+              </div>
+              <div class="field">
+                <label for="evCode">代码 / 备注</label>
+                <input type="text" id="evCode" value="SH·蓝筹01" />
+              </div>
+              <div class="field">
+                <label for="evMarket">所属市场</label>
+                <select id="evMarket">
+                  <option value="A">A股</option>
+                  <option value="HK">港股通</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="field">
+                <label for="evSector">所属行业</label>
+                <input type="text" id="evSector" value="银行金融" />
+              </div>
+              <div class="field">
+                <label for="evPe">市盈率 PE (TTM)</label>
+                <input type="number" id="evPe" step="0.1" min="0" max="500" value="5.6" />
+              </div>
+              <div class="field">
+                <label for="evPb">市净率 PB</label>
+                <input type="number" id="evPb" step="0.05" min="0" max="50" value="0.62" />
+              </div>
+            </div>
+
+            <div class="form-section-label">② 分红能力与现金流（25分）</div>
+            <div class="form-row-3">
+              <div class="field">
+                <label for="evDiv">近12个月股息率 (%)</label>
+                <input type="number" id="evDiv" step="0.1" min="0" max="20" value="5.4" />
+              </div>
+              <div class="field">
+                <label for="evDivYears">连续现金分红年数</label>
+                <input type="number" id="evDivYears" step="1" min="0" max="30" value="15" />
+              </div>
+              <div class="field">
+                <label for="evCashflow">经营现金流质量</label>
+                <select id="evCashflow">
+                  <option value="strong">充沛稳健（持续为正）</option>
+                  <option value="normal">一般波动</option>
+                  <option value="weak">长期失血 / 依赖融资</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-section-label">③ 产业资本、质地与国家队同盟（35分）</div>
+            <div class="form-row-3">
+              <div class="field">
+                <label for="evCapital">产业资本/大股东动向</label>
+                <select id="evCapital">
+                  <option value="buyback">积极回购或增持</option>
+                  <option value="stable">持股稳定无大额减持</option>
+                  <option value="reduce">大股东频繁减持套现</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="evEntity">企业质地与社会价值</label>
+                <select id="evEntity">
+                  <option value="soe_pillar">国计民生央国企支柱</option>
+                  <option value="leader">正向社会价值行业龙头</option>
+                  <option value="normal">普通竞争性中游企业</option>
+                  <option value="small_shell">无护城河小盘/壳资源</option>
+                </select>
+              </div>
+              <div class="field check-field">
+                <label>国家队 / 长钱同盟</label>
+                <label class="inline-check">
+                  <input type="checkbox" id="evSmartMoney" checked />
+                  <span>汇金 / 社保 / 险资重仓</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-section-label label-danger">④ “黑五类”五重排雷项（触及 ≥2 项触发一票否决）</div>
+            <div class="redflag-grid">
+              <label class="flag-check">
+                <input type="checkbox" id="evSubNew" />
+                <span>次新虚高（上市不足2年且高溢价）</span>
+              </label>
+              <label class="flag-check">
+                <input type="checkbox" id="evLossSt" />
+                <span>绩差亏损 / ST / 触及退市警示</span>
+              </label>
+              <label class="flag-check">
+                <input type="checkbox" id="evPureTheme" />
+                <span>纯概念题材炒作（缺乏业绩支撑）</span>
+              </label>
+              <label class="flag-check">
+                <input type="checkbox" id="evHeavyReduce" />
+                <span>大股东高频减持 / 高比例质押抽血</span>
+              </label>
+            </div>
+            <div class="auto-flag-hint">注：第 5 重排雷「小盘/极端高估值（PE &gt; 50 或 PB &gt; 6）」将根据上方输入的 PE/PB 自动触发判定。</div>
+
+            <div class="form-section-label">⑤ 买前自身纪律校验（铁律红线）</div>
+            <div class="discipline-row">
+              <label class="inline-check">
+                <input type="checkbox" id="evSpareMoney" checked />
+                <span>本次使用 3—5 年以上用不上的<strong>余钱</strong></span>
+              </label>
+              <label class="inline-check">
+                <input type="checkbox" id="evZeroLeverage" checked />
+                <span>严格<strong>零杠杆</strong>（不融资、不借钱、不配资）</span>
+              </label>
+            </div>
+
+            <div class="eval-form-actions">
+              <button type="button" class="btn btn-primary" id="saveToPoolBtn">保存至上方自选池对比</button>
+              <button type="button" class="btn btn-outline" id="addEvalToPortfolioBtn">直接加入下方余钱组合</button>
+            </div>
+          </div>
+
+          <!-- 右侧实时评测报告 -->
+          <aside class="card eval-report-card" id="evalReportCard" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模块 03：我的「余钱稳健组合」仓位与现金分红模拟器 -->
+    <section class="section" id="portfolio-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">03 / 余钱组合构建与现金分红测算</span>
+            <h2 class="section-title">我的「余钱好股组合」与安全垫配置器</h2>
+            <p class="section-desc">
+              践行风险金字塔原则：先留足银行存款/国债作为家庭生活“安全基石”，再将长期余钱分散配置到多只高股息好股票中。实时测算组合加权 PE、年化现金分红与黑五类净度，支持导出 CSV 清单。
+            </p>
+          </div>
+          <div class="portfolio-actions">
+            <button class="btn-sm" id="exportCsvBtn">↓ 导出组合 CSV</button>
+            <button class="btn-sm" id="resetPortfolioBtn">重置默认稳健组合</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- 左：组合参数与持仓列表 -->
+          <div class="card portfolio-list-card">
+            <div class="portfolio-budget-row">
+              <div class="budget-field">
+                <div class="filter-item-head">
+                  <label for="pfTotalMoney">家庭可投资总资金</label>
+                  <span class="mono-val" id="pfTotalMoneyVal">50 万元</span>
+                </div>
+                <input type="range" id="pfTotalMoney" min="10" max="500" step="10" value="50" />
+              </div>
+              <div class="budget-field">
+                <div class="filter-item-head">
+                  <label for="pfCashRatio">底层国债/存款安全垫比例</label>
+                  <span class="mono-val" id="pfCashRatioVal">30%</span>
+                </div>
+                <input type="range" id="pfCashRatio" min="0" max="70" step="5" value="30" />
+              </div>
+            </div>
+
+            <div class="portfolio-split-bar" id="portfolioSplitBar"></div>
+
+            <div class="pf-holdings-header">
+              <span>已入选好股持仓（等权或自由调权）</span>
+              <span id="pfCountLabel" class="mono-val">0 只</span>
+            </div>
+            <div id="portfolioHoldings" class="pf-holdings-list"></div>
+          </div>
+
+          <!-- 右：组合健康度与年化分红看板 -->
+          <div class="card portfolio-summary-card" id="portfolioSummaryCard"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">李氏价值选股工作台 ·《李大霄投资战略（第三版）》</div>
+        <p class="footer-note">
+          本工具将《李大霄投资战略（第三版）》的价值投资框架、四大风向标、新“国九条”导向及“黑五类”排雷原则转化为交互式评估模型，数据仅保存在你的本地浏览器中。
+        </p>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>重要免责声明：</strong>页面中预置标的均为行业特征教学示范样本，不代表任何具体证券的实时行情或荐股。本选股打分与分红测算仅用于读书学习与投资纪律辅助自查，不构成任何投资建议。股市有风险，决策请独立审慎。
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dynamic-client.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/screener-data.js"></script>
+  <script src="js/screener.js"></script>
+</body>
+</html>

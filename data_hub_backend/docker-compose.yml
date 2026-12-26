@@ -1,0 +1,40 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ldx-market-hub-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ldx_market_hub
+      POSTGRES_USER: ldx_hub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME_STRONG_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_hub_data:/var/lib/postgresql/data
+      - ./app/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ldx_hub -d ldx_market_hub"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  data-hub-api:
+    build: .
+    container_name: ldx-market-hub-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ldx_hub:${POSTGRES_PASSWORD:-CHANGE_ME_STRONG_PASSWORD}@postgres:5432/ldx_market_hub
+      HUB_HOST: 0.0.0.0
+      HUB_PORT: 8090
+    ports:
+      - "127.0.0.1:8090:8090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pg_hub_data:

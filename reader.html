@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第三版读书馆 &amp; 本地正版电子书阅读器 ·《李大霄投资战略（第三版）》</title>
+  <meta name="description" content="《李大霄投资战略（第三版）》原创五卷精解导读与个人正版电子书（TXT/MD/PDF）本地沉浸式阅读器，支持自动分章目录、全文搜索、护眼主题与一键摘录到纪律日志。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/reader.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-seal">书馆</span>
+        <div class="brand-text">
+          <span class="brand-title">第三版读书精解馆</span>
+          <span class="brand-sub">五卷结构精解 · 本地正版书沉浸阅读器</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="读书馆导航">
+        <a href="reader.html" class="active">📚 读书馆</a>
+        <a href="global.html" style="background:var(--accent-red);color:#fff;font-weight:600;">🌍 全球大屏</a>
+        <a href="news.html" class="nav-pill-link">实时大盘</a>
+        <a href="quant.html" class="nav-pill-link">量化回测</a>
+        <a href="screener.html" class="nav-pill-link">选股工作台</a>
+        <a href="index.html" class="nav-pill-link">思想图谱</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 顶部模式切换 + 阅读工具栏 -->
+    <section class="reader-topbar">
+      <div class="container reader-topbar-inner">
+        <div class="reader-mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" id="tabGuideBtn" data-rmode="guide">📖 五卷结构化精解（内置）</button>
+          <button type="button" class="mode-tab" id="tabLocalBtn" data-rmode="local">📂 导入我的正版电子书（TXT / MD / PDF）</button>
+        </div>
+
+        <div class="reader-tools">
+          <div class="tool-group" aria-label="字号调整">
+            <button type="button" class="btn-mini" id="fontDecBtn" title="缩小字号">A-</button>
+            <span class="mono-val" id="fontSizeLabel" style="font-size:12px;">16px</span>
+            <button type="button" class="btn-mini" id="fontIncBtn" title="放大字号">A+</button>
+          </div>
+          <div class="tool-group" aria-label="阅读主题">
+            <button type="button" class="theme-dot active" data-rtheme="paper" title="暖纸典藏" style="background:#f7f4ee;"></button>
+            <button type="button" class="theme-dot" data-rtheme="sage" title="护眼淡青" style="background:#e8f0e6;"></button>
+            <button type="button" class="theme-dot" data-rtheme="dark" title="夜间深墨" style="background:#1c1f24;"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 版权合规提示条 -->
+    <section class="copyright-notice-bar">
+      <div class="container">
+        <div class="notice-inner">
+          <span><strong>版权说明：</strong>《李大霄投资战略（第三版）》（经济日报出版社）为受版权保护的正式出版图书，本站不内置或传播盗版原书全文。内置页面提供<strong>原创五卷精解导读</strong>；若您已购买个人正版电子版（TXT / MD / PDF），可点击上方「导入我的正版电子书」仅在您本机浏览器中离线沉浸阅读并联动记笔记。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模式一：内置五卷结构化精解 -->
+    <section class="reader-workspace" id="guideModeSection">
+      <div class="container reader-grid">
+        <aside class="card toc-sidebar">
+          <div class="toc-head">
+            <h3>全书精解目录</h3>
+            <span class="micro-badge badge-gold" id="guideProgressBadge">已读 0 / 6</span>
+          </div>
+          <div class="toc-list" id="guideTocList"></div>
+          <div class="toc-foot">
+            <p>支持正版纸质与电子图书，可在京东、当当、微信读书等正规渠道获取完整原书。</p>
+          </div>
+        </aside>
+
+        <article class="card reading-canvas theme-paper" id="guideCanvas"></article>
+      </div>
+    </section>
+
+    <!-- 模式二：本地正版电子书导入阅读器（TXT / MD / PDF） -->
+    <section class="reader-workspace" id="localModeSection" hidden>
+      <div class="container">
+        <!-- 导入区 -->
+        <div class="card local-upload-card" id="localUploadCard">
+          <div class="local-dropzone" id="bookDropzone" tabindex="0" role="button" aria-label="选择或拖拽本地正版电子书">
+            <input type="file" id="bookFileInput" accept=".txt,.md,.markdown,.pdf" hidden />
+            <div style="font-size:32px;line-height:1;">📚</div>
+            <h3>将您个人的正版电子书文件拖放到此处，或点击选择文件</h3>
+            <p>支持 <strong>.txt / .md</strong>（自动识别 UTF-8 与中文 GBK 编码、智能切分章节目录、支持全文检索与选中摘录）及 <strong>.pdf</strong>（原生高清分页阅读）。文件仅在您的本机处理，绝不上传至任何外部服务器。</p>
+            <button type="button" class="btn btn-primary btn-xs" id="chooseBookBtn">选择本地电子书文件</button>
+          </div>
+          <div class="saved-book-bar" id="savedBookBar" hidden></div>
+        </div>
+
+        <!-- 本地书阅读主体（TXT/MD 章节阅读器） -->
+        <div class="reader-grid" id="localTextReaderWrap" hidden>
+          <aside class="card toc-sidebar">
+            <div class="toc-head">
+              <h3 id="localBookTitle">已加载书籍</h3>
+              <button type="button" class="btn-text" id="closeLocalBookBtn" style="font-size:12px;">换一本书</button>
+            </div>
+            <div class="local-search-wrap">
+              <input type="search" id="bookSearchInput" placeholder="全书关键词检索..." aria-label="全书关键词检索" />
+            </div>
+            <div class="search-results-box" id="bookSearchResults" hidden></div>
+            <div class="toc-list" id="localTocList"></div>
+          </aside>
+
+          <article class="card reading-canvas theme-paper" id="localTextCanvas"></article>
+        </div>
+
+        <!-- 本地 PDF 沉浸阅读器 -->
+        <div class="card pdf-reader-card" id="localPdfWrap" hidden>
+          <div class="pdf-toolbar">
+            <div>
+              <strong id="pdfTitleLabel">PDF 文档</strong>
+              <span style="font-size:12px;color:var(--ink-muted);margin-left:8px;">提示：可同时点击顶部右上角「📓 纪律日志」边读边做笔记</span>
+            </div>
+            <button type="button" class="btn-sm" id="closePdfBtn">切换其他文件</button>
+          </div>
+          <iframe id="pdfFrame" class="pdf-frame" title="本地 PDF 阅读器"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">《李大霄投资战略（第三版）》读书精解馆</div>
+        <p class="footer-note">
+          精解大纲为原创读书笔记整理；本地导入电子书功能严格运行于您的个人设备，保障个人学习便利与出版物版权合规。
+        </p>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>版权与免责声明：</strong>请支持经济日报出版社正版图书。本站所有投资笔记与工具仅用于个人学习复盘，不构成具体证券投资建议。
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dynamic-client.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/reader-data.js"></script>
+  <script src="js/reader.js"></script>
+</body>
+</html>

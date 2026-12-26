@@ -1,0 +1,21 @@
+# 24/7 永久公网托管配置（支持 Render.com 免费/付费云服务一键部署）
+services:
+  - type: web
+    name: li-daxiao-market-data-hub
+    runtime: docker
+    dockerfilePath: ./Dockerfile.public
+    plan: free
+    healthCheckPath: /hub/api/health
+    envVars:
+      - key: HUB_HOST
+        value: 0.0.0.0
+      - key: HUB_PORT
+        value: 8090
+      - key: PUBLIC_READONLY_PROTECT
+        value: "true"
+      - key: SCHEDULER_ENABLED
+        value: "true"
+      - key: SCHEDULER_INTERVAL_SECONDS
+        value: "300"
+      - key: ADMIN_API_TOKEN
+        generateValue: true
